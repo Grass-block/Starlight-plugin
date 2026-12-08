@@ -2,3 +2,4 @@ http-server:
   enabled: false
   port: 9178
   threads: 1
+  endpoint: http://localhost:9178

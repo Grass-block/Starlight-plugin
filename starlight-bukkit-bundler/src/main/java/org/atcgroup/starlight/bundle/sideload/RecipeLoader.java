@@ -10,7 +10,7 @@ import org.atcraftmc.starlight.config.Configurations;
 import org.atcraftmc.starlight.core.crafting.RecipeBuilder;
 import org.atcraftmc.starlight.core.crafting.RecipeManager;
 import org.atcraftmc.starlight.core.platform.APIProfile;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -21,6 +21,7 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -35,9 +36,9 @@ public final class RecipeLoader extends BukkitAbstractModule {
 
     @Override
     public void checkCompatibility() throws APIIncompatibleException {
-        Compatibility.blackListPlatform(APIProfile.YOUER);
-        Compatibility.blackListPlatform(APIProfile.ARCLIGHT);
-        Compatibility.blackListPlatform(APIProfile.BANNER);
+        BukkitCompatibility.blackListPlatform(APIProfile.YOUER);
+        BukkitCompatibility.blackListPlatform(APIProfile.ARCLIGHT);
+        BukkitCompatibility.blackListPlatform(APIProfile.BANNER);
         Compatibility.requireClass(() -> Class.forName("org.bukkit.inventory.RecipeChoice"));
     }
 

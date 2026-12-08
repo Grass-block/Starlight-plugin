@@ -1,9 +1,13 @@
 package org.atcraftmc.starlight.framework;
 
+import me.gb2022.commons.compatibility.APIIncompatibleException;
 import me.gb2022.gluon.ModularApplicationContext;
 import me.gb2022.gluon.ObjectOperationResult;
 import me.gb2022.gluon.module.ModuleContainer;
 import me.gb2022.gluon.module.ModuleManager;
+import me.gb2022.gluon.module.attachment.ModuleAttachment;
+import me.gb2022.starlight.mpl.CompositionLifecycle;
+import me.gb2022.starlight.mpl.MPLManager;
 import org.atcraftmc.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.util.PluginAutoRegManager;
 import org.atcraftmc.starlight.util.PluginDependencyInjector;
@@ -17,9 +21,11 @@ import java.util.Properties;
 public class PluginModuleManager extends ModuleManager {
     private final PluginDependencyInjector dependencyInjector = createDependencyInjector();
     private final PluginAutoRegManager autoRegManager = createAutoRegManager();
+    private final MPLManager mplManager;
 
     public PluginModuleManager(ModularApplicationContext context) {
         super(context);
+        this.mplManager = SLPluginEnvironment.MPL_MANAGER;
     }
 
     @Override
@@ -40,7 +46,9 @@ public class PluginModuleManager extends ModuleManager {
     }
 
     private File getStatusFile() {
-        String path = SLPluginEnvironment.getPathManager().getCurrentPluginFolder().toString() + "/data/modules.properties";
+        String path = SLPluginEnvironment.getPathManager()
+                                         .getCurrentPluginFolder()
+                                         .toString() + "/data/modules.properties";
         File file = new File(path);
         if (!file.exists() || file.length() == 0) {
             if (file.getParentFile().mkdirs()) {
@@ -64,6 +72,40 @@ public class PluginModuleManager extends ModuleManager {
         super.handlePreEnable(handle);
         this.dependencyInjector.inject(handle.getHandle(PluginModule.class));
         this.autoRegManager.attachModuleContainer(handle);
+        this.mplManager.bindAPI(handle.getHandle(PluginModule.class));
+        for (var o : this.mplManager.createComposite(handle.getHandle(PluginModule.class))) {
+            if(o instanceof ModuleAttachment attachment){
+                handle.addAttachment(attachment);
+                continue;
+            }
+
+            handle.addAttachment(new ModuleAttachment() {
+                @Override
+                public void initContext(ModularApplicationContext c, ModuleContainer cc) {
+                }
+
+                @Override
+                public void enable() throws Exception {
+                    if (o instanceof CompositionLifecycle lifecycle) {
+                        lifecycle.enable();
+                    }
+                }
+
+                @Override
+                public void disable() throws Exception {
+                    if (o instanceof CompositionLifecycle lifecycle) {
+                        lifecycle.disable();
+                    }
+                }
+
+                @Override
+                public void checkCompatibility() throws APIIncompatibleException {
+                    if (o instanceof CompositionLifecycle lifecycle) {
+                        lifecycle.checkCompatibility();
+                    }
+                }
+            });
+        }
     }
 
     @Override

@@ -28,7 +28,7 @@ import java.util.*;
 
 @ApplicationService(id = "locale", layer = ServiceLayer.FRAMEWORK)
 public interface LocaleService extends BukkitService {
-    @Deprecated
+
     static MinecraftLocale locale(Object sender) {
         if (sender instanceof ConsoleCommandSender || sender instanceof BlockCommandSender) {
             return MinecraftLocale.locale(Locale.getDefault());

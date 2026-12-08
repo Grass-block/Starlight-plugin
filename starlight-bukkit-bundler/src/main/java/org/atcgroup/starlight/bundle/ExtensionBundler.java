@@ -22,10 +22,11 @@ import org.atcgroup.starlight.bundle.warp.RTP;
 import org.atcgroup.starlight.bundle.warp.TPA;
 import org.atcgroup.starlight.bundle.warp.Waypoints;
 import org.atcgroup.starlight.bundle.worldguard.*;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.PluginPackageAttachment;
 import org.atcraftmc.starlight.framework.pack.SLPackageProvider;
 import org.bukkit.Bukkit;
+import me.gb2022.starlight.util.Compatibility;
 
 @SLPackageProvider
 public interface ExtensionBundler {
@@ -124,8 +125,8 @@ public interface ExtensionBundler {
         var p = b.getAttachment(PluginPackageAttachment.class);
 
         b.compatibilityProvider(() -> {
-            Compatibility.requirePlugin("WorldGuard");
-            Compatibility.requirePlugin("WorldEdit");
+            BukkitCompatibility.requirePlugin("WorldGuard");
+            BukkitCompatibility.requirePlugin("WorldEdit");
         });
 
         b.service(WGRegionService.class);

@@ -1,7 +1,6 @@
 package org.atcgroup.starlight.bundle.worldguard;
 
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import me.gb2022.commons.compatibility.APIIncompatibleException;
 import me.gb2022.commons.reflect.AutoRegister;
 import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
@@ -10,7 +9,6 @@ import org.apache.commons.lang3.function.TriFunction;
 import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.util.pipe.Pipeline;
 import org.atcraftmc.starlight.core.LocaleService;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.core.view.PlayerUIService;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.Bukkit;

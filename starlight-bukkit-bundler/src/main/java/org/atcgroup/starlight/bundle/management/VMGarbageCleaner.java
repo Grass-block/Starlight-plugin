@@ -8,7 +8,7 @@ import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
-import org.atcraftmc.starlight.migration.ConfigAccessor;
+import org.atcraftmc.starlight.util.ConfigAccessor;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.bukkit.command.CommandSender;
 

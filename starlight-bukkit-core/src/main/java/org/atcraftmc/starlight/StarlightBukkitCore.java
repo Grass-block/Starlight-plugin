@@ -21,6 +21,7 @@ import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
 import org.atcraftmc.starlight.framework.BukkitServiceManager;
 import org.atcraftmc.starlight.framework.PluginApplication;
 import org.atcraftmc.starlight.framework.module.BukkitModuleManager;
+import org.atcraftmc.starlight.mpl.MPLBukkitAPI;
 import org.atcraftmc.starlight.util.SLLogProvider;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -42,6 +43,7 @@ public final class StarlightBukkitCore implements PluginApplication {
         this.coreLanguage = this.qLibContext.language().access("starlight-core");
         this.commandManager = new StarlightCommandManager(this);
 
+        MPLBukkitAPI.init(SLPluginEnvironment.MPL_MANAGER);
         SLPluginEnvironment.init(this.gluonContext, this);
 
         BukkitPlatform.init();
@@ -52,11 +54,11 @@ public final class StarlightBukkitCore implements PluginApplication {
 
     public static ModularApplicationContext createContext(PluginApplication application) {
         return PluginApplication.createContext(application)
-                .serviceManager(BukkitServiceManager::new)
-                .moduleManager(BukkitModuleManager::new)
-                .logProvider((c) -> new SLLogProvider())
-                .applicationName("Starlight")
-                .build();
+                                .serviceManager(BukkitServiceManager::new)
+                                .moduleManager(BukkitModuleManager::new)
+                                .logProvider((c) -> new SLLogProvider())
+                                .applicationName("Starlight")
+                                .build();
     }
 
     public static StarlightBukkitCore instance() {

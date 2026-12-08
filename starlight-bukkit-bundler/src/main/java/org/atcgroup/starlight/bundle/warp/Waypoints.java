@@ -15,18 +15,18 @@ import org.atcraftmc.qlib.command.execute.CommandSuggestion;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.LanguageItem;
 import org.atcraftmc.qlib.texts.ComponentBlock;
-import org.atcraftmc.starlight.api.PluginMessages;
-import org.atcraftmc.starlight.api.PluginStorage;
+import me.gb2022.starlight.api.PluginMessages;
+import me.gb2022.starlight.api.PluginStorage;
 import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.TextSender;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.core.command.StarlightCommandManager;
-import org.atcraftmc.starlight.core.data.Waypoint;
-import org.atcraftmc.starlight.core.data.WaypointService;
+import me.gb2022.starlight.internal.Waypoint;
+import me.gb2022.starlight.internal.WaypointService;
 import org.atcraftmc.starlight.core.platform.Players;
 import org.atcraftmc.starlight.framework.module.SLCommandModule;
-import org.atcraftmc.starlight.migration.ConfigAccessor;
+import org.atcraftmc.starlight.util.ConfigAccessor;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.atcraftmc.starlight.migration.QuarkDataImporter;
 import org.atcraftmc.starlight.util.BukkitSound;
@@ -76,6 +76,7 @@ public final class Waypoints extends SLCommandModule {
 
     @Inject("starlight:default/sl_waypoints")
     private WaypointService service;
+
 
     @Override
     public void enable() throws Exception {
@@ -153,7 +154,6 @@ public final class Waypoints extends SLCommandModule {
     }
 
     public void teleport(Player player, String name) {
-
         try {
             if (!this.service.existName(name)) {
                 this.language.item("not-exist").send(QLib.audience(player), name);
@@ -169,6 +169,10 @@ public final class Waypoints extends SLCommandModule {
             var location = new Location(Bukkit.getWorld(wp.getWorld()), wp.getX(), wp.getY(), wp.getZ());
             location.setYaw(wp.getYaw());
             location.setPitch(wp.getPitch());
+
+
+
+
 
             Players.teleport(player, location).thenAccept((b) -> {
                 BukkitSound.WARP.play(player);

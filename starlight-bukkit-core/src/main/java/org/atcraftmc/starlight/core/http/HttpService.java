@@ -39,14 +39,16 @@ public interface HttpService extends Service {
     static void start() {
         var config = Configurations.standalone("http-server");
 
-        if (config.getBoolean("enabled")) {
+        if (!config.getBoolean("enabled")) {
             LOGGER.info("HTTP Server disabled. to config, see <plugin>/config/http-server.yml");
+            return;
         }
 
         var port = config.getInt("port");
         var threads = config.getInt("threads");
+        var endpoint = config.getString("endpoint");
 
-        INSTANCE.set(new NettyHTTPService(port, threads));
+        INSTANCE.set(new NettyHTTPService(port, threads, endpoint));
         try {
             INSTANCE.get().enable();
         } catch (Exception e) {
@@ -65,6 +67,8 @@ public interface HttpService extends Service {
         }
     }
 
+    String getExternAccessEndpoint();
+
     void addHandler(String path, HttpHandler handler);
 
     void removeHandler(String id);
@@ -74,31 +78,33 @@ public interface HttpService extends Service {
         private final NioEventLoopGroup boss;
         private final NioEventLoopGroup worker = new NioEventLoopGroup();
         private final ServerBootstrap bootstrap = new ServerBootstrap();
+        private final String externAccessEndpoint;
         private final int port;
         private List<String> sortedKeys = new ArrayList<>();
 
-        public NettyHTTPService(int port, int threads) {
+        public NettyHTTPService(int port, int threads, String externAccessEndpoint) {
             this.boss = new NioEventLoopGroup(threads);
             this.port = port;
+            this.externAccessEndpoint = externAccessEndpoint;
         }
 
         @Override
         public void enable() throws Exception {
             this.bootstrap.group(this.boss, this.worker)
-                    .channel(NioServerSocketChannel.class)
-                    .childHandler(new ChannelInitializer<SocketChannel>() {
+                          .channel(NioServerSocketChannel.class)
+                          .childHandler(new ChannelInitializer<SocketChannel>() {
 
-                        @Override
-                        protected void initChannel(SocketChannel ch) {
-                            var p = ch.pipeline();
+                              @Override
+                              protected void initChannel(SocketChannel ch) {
+                                  var p = ch.pipeline();
 
-                            p.addLast(new HttpServerCodec());
-                            p.addLast(new HttpObjectAggregator(1024 * 1024));
-                            p.addLast(new ChunkedWriteHandler());
+                                  p.addLast(new HttpServerCodec());
+                                  p.addLast(new HttpObjectAggregator(1024 * 1024));
+                                  p.addLast(new ChunkedWriteHandler());
 
-                            p.addLast(new NettyHttpHandler(NettyHTTPService.this));
-                        }
-                    });
+                                  p.addLast(new NettyHttpHandler(NettyHTTPService.this));
+                              }
+                          });
 
             this.bootstrap.bind(this.port);
 
@@ -122,10 +128,19 @@ public interface HttpService extends Service {
             });
         }
 
+        @Override
+        public String getExternAccessEndpoint() {
+            return externAccessEndpoint;
+        }
+
         private void updateHandlers() {
-            this.sortedKeys = this.handlers.keySet().stream().sorted(Comparator.comparingInt((String s) -> (int) s.chars()
-                    .filter(ch -> ch == '/')
-                    .count()).thenComparing(Comparator.naturalOrder())).toList();
+            this.sortedKeys = this.handlers.keySet()
+                                           .stream()
+                                           .sorted(Comparator.comparingInt((String s) -> (int) s.chars()
+                                                                                                .filter(ch -> ch == '/')
+                                                                                                .count())
+                                                             .thenComparing(Comparator.naturalOrder()))
+                                           .toList();
         }
 
         @Override

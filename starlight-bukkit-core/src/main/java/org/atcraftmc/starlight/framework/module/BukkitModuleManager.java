@@ -14,6 +14,7 @@ import org.atcraftmc.starlight.framework.ModuleCommandHolder;
 import org.atcraftmc.starlight.framework.PluginModuleManager;
 import org.atcraftmc.starlight.util.PluginAutoRegManager;
 import org.atcraftmc.starlight.util.PluginDependencyInjector;
+import me.gb2022.starlight.mpl.MPLManager;
 
 public final class BukkitModuleManager extends PluginModuleManager {
     public BukkitModuleManager(ModularApplicationContext context) {

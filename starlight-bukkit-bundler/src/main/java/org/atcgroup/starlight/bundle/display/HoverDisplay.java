@@ -25,7 +25,6 @@ import org.atcraftmc.starlight.core.custom.CustomMeta;
 import org.atcraftmc.starlight.core.data.poi.POIDataService;
 import org.atcraftmc.starlight.core.data.poi.POIObject;
 import org.atcraftmc.starlight.core.platform.BukkitCodec;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.atcraftmc.starlight.migration.QuarkDataImporter;
@@ -39,6 +38,7 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.joml.Vector3d;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.sql.SQLException;
 import java.util.*;

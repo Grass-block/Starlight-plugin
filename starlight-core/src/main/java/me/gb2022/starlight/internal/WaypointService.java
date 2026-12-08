@@ -1,4 +1,4 @@
-package org.atcraftmc.starlight.core.data;
+package me.gb2022.starlight.internal;
 
 import me.gb2022.commons.jdbc.JDBCDataService;
 import me.gb2022.commons.jdbc.source.SQLMappedDataSource;

@@ -14,14 +14,14 @@ import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.command.execute.CommandSuggestion;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.LanguageItem;
-import org.atcraftmc.starlight.api.PluginMessages;
-import org.atcraftmc.starlight.api.PluginStorage;
+import me.gb2022.starlight.api.PluginMessages;
+import me.gb2022.starlight.api.PluginStorage;
 import org.atcraftmc.starlight.api.event.PlayerReadyEvent;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.core.command.PluginCommandExecutor;
 import org.atcraftmc.starlight.core.platform.APIProfile;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.bukkit.Bukkit;
@@ -30,6 +30,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.permissions.Permission;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +67,7 @@ public final class DynamicViewDistance extends BukkitAbstractModule implements P
 
     @Override
     public void checkCompatibility() {
-        Compatibility.blackListPlatform(APIProfile.ARCLIGHT);
+        BukkitCompatibility.blackListPlatform(APIProfile.ARCLIGHT);
         Compatibility.requireMethod(() -> Player.class.getMethod("setSendViewDistance", int.class));
         Compatibility.requireMethod(() -> Player.class.getMethod("setViewDistance", int.class));
         Compatibility.requireMethod(() -> Player.class.getMethod("getLastLogin"));

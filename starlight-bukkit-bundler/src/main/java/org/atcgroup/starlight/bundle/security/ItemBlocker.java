@@ -8,7 +8,7 @@ import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.starlight.config.Configurations;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
-import org.atcraftmc.starlight.migration.ConfigAccessor;
+import org.atcraftmc.starlight.util.ConfigAccessor;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;

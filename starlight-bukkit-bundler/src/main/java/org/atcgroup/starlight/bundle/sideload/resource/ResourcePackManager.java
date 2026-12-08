@@ -4,6 +4,8 @@ import me.gb2022.commons.file.FilePath;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.starlight.SLPluginEnvironment;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.Arrays;
@@ -12,14 +14,25 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-public final class LocalPackManager {
+public final class ResourcePackManager {
     public static final Logger LOGGER = SLPluginEnvironment.createLogger("ResourcePackManager");
     public static final String INDEX_FILE_NAME = "_index.dat";
     public static final String COMPILED_FILE_NAME = "_compiled.zip";
+    public static final String COMPILED_MCMETA = """
+                {
+                  "pack": {
+                    "description": "%s",
+                    "pack_format": 15,
+                    "supported_formats": [15, 75],
+                    "min_format": 15,
+                    "max_format": 9999
+                  }
+                }
+            """;
 
     private final FilePath base;
 
-    public LocalPackManager(FilePath base) {
+    public ResourcePackManager(FilePath base) {
         this.base = base;
         if (base.file().mkdirs()) {
             LOGGER.info("Created directory: {}", base.file().getAbsolutePath());
@@ -40,11 +53,11 @@ public final class LocalPackManager {
         return list().length == 0;
     }
 
-    public void compile() throws IOException {
+    public void compile(String compiledDescription, BufferedImage compiledIcon) throws IOException {
         var cache = SLPluginEnvironment.getPathManager()
-                .getCurrentPluginFolder()
-                .append("cache")
-                .append("resource-compile-" + System.currentTimeMillis());
+                                       .getCurrentPluginFolder()
+                                       .append("cache")
+                                       .append("resource-compile-" + System.currentTimeMillis());
 
         if (cache.file().mkdirs()) {
             LOGGER.info("Created working directory: {}", cache.file().getPath());
@@ -86,6 +99,14 @@ public final class LocalPackManager {
             }
         }
 
+        var targetImage = cache.append("pack.png").file();
+        var targetMCMETA = cache.append("pack.mcmeta").file();
+
+        try(var o = new FileOutputStream(targetMCMETA)) {
+            ImageIO.write(compiledIcon,"png",targetImage);
+            o.write(COMPILED_MCMETA.formatted(compiledDescription).getBytes());
+        }
+
         var file = this.base.append(COMPILED_FILE_NAME).file();
         var cachePath = cache.file().toPath();
 
@@ -111,7 +132,7 @@ public final class LocalPackManager {
         LOGGER.info("Compiled resource pack - {}KiB", file.length() / 1024);
     }
 
-    public void update() {
+    public void update(String compiledDescription, BufferedImage compiledIcon) {
         if (isEmpty()) {
             LOGGER.info("No packs added, update aborted.");
             return;
@@ -126,7 +147,7 @@ public final class LocalPackManager {
                 LOGGER.info("No file change discovered, update aborted.");
                 return;
             }
-            compile();
+            compile(compiledDescription, compiledIcon);
 
             ResourcePackSourceInfo.write(shaFile, fileSha);
         } catch (Exception e) {

@@ -10,7 +10,7 @@ import me.gb2022.commons.reflect.AutoRegister;
 import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -31,8 +31,8 @@ public final class ModernMinecartSync extends BukkitAbstractModule {
 
     @Override
     public void checkCompatibility() throws APIIncompatibleException {
-        Compatibility.requirePlugin("ViaVersion");
-        Compatibility.requirePlugin("ProtocolLib");
+        BukkitCompatibility.requirePlugin("ViaVersion");
+        BukkitCompatibility.requirePlugin("ProtocolLib");
 
         if (Bukkit.getMinecraftVersion().compareTo("1.21.2") < 0) {
             throw new APIIncompatibleException("Minecart logic not present before 1.21.2.");

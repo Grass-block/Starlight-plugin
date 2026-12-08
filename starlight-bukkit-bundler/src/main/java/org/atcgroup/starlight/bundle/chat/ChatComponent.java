@@ -21,7 +21,6 @@ import org.atcraftmc.starlight.core.ComponentSerializer;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
 import org.atcraftmc.starlight.core.platform.BukkitDataAccess;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.core.ui.InventoryUI;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
@@ -30,6 +29,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.inventory.PrepareAnvilEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.util.Objects;
 import java.util.function.BiFunction;

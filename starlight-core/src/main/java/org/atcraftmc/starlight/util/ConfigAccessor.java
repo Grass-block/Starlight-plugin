@@ -1,4 +1,4 @@
-package org.atcraftmc.starlight.migration;
+package org.atcraftmc.starlight.util;
 
 import org.atcraftmc.qlib.config.ConfigEntry;
 

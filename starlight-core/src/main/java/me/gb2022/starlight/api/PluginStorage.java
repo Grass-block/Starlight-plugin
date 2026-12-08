@@ -1,12 +1,15 @@
-package org.atcraftmc.starlight.api;
+package me.gb2022.starlight.api;
 
-import org.atcraftmc.starlight.Starlight;
+import org.apache.logging.log4j.Logger;
+import org.atcraftmc.starlight.SLPluginEnvironment;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.function.Consumer;
 
 public interface PluginStorage {
+    Logger LOGGER = SLPluginEnvironment.createLogger("PluginStorage");
+
     Map<String, Object> STORAGE = new HashMap<>();
 
     static <I> Set<I> set(String name, Consumer<HashSet<I>> func) {
@@ -29,7 +32,7 @@ public interface PluginStorage {
                 register(name, type.getConstructor().newInstance());
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
                      NoSuchMethodException e) {
-                Starlight.instance().getLogger().warning("cannot create instance of " + type.getSimpleName());
+                LOGGER.warn("cannot create instance of {}", type.getSimpleName());
             }
         }
 

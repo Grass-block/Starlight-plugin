@@ -35,7 +35,7 @@ import org.atcraftmc.starlight.data.record.registry.DataRenderer;
 import org.atcraftmc.starlight.data.record.registry.RecordField;
 import org.atcraftmc.starlight.data.record.registry.RecordRegistry;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
-import org.atcraftmc.starlight.migration.ConfigAccessor;
+import org.atcraftmc.starlight.util.ConfigAccessor;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.atcraftmc.starlight.shared.jdbc.JDBCData;
 import org.bukkit.BanList;

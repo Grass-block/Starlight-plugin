@@ -7,7 +7,6 @@ import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
 import me.gb2022.gluon.module.component.ComponentProvider;
 import org.atcraftmc.starlight.core.permission.PermissionService;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
 import org.bukkit.GameMode;
@@ -19,6 +18,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import me.gb2022.starlight.util.Compatibility;
 
 @ApplicationModule(version = "1.0.3", id = "lobby-map-protect", description = "Protects the lobby world from building and griefing")
 @AutoRegister(Registrations.SERVER_EVENT)

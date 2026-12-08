@@ -15,7 +15,6 @@ import org.atcraftmc.qlib.bukkit.ComponentSerializer;
 import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.language.Language;
 import org.atcraftmc.starlight.APMChannels;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
 import org.atcraftmc.starlight.shared.RemoteMessageService;
@@ -25,6 +24,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

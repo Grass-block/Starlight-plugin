@@ -1,4 +1,4 @@
-package org.atcraftmc.starlight.api;
+package me.gb2022.starlight.api;
 
 public interface PluginMessages {
     String CHAT_ANNOUNCE_TIP_PICK = "chat_announce/pick/tip";

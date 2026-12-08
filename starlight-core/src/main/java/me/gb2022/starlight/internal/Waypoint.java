@@ -1,4 +1,4 @@
-package org.atcraftmc.starlight.core.data;
+package me.gb2022.starlight.internal;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;

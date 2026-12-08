@@ -8,12 +8,13 @@ import me.gb2022.gluon.module.component.ComponentProvider;
 import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.command.LegacyCommandManager;
 import org.atcraftmc.starlight.config.FilePath;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.server.TabCompleteEvent;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -104,7 +105,7 @@ public final class CommandTabFix extends BukkitAbstractModule {
     public static final class WEAddition extends SLModuleComponent<CommandTabFix> {
         @Override
         public void checkCompatibility() throws APIIncompatibleException {
-            Compatibility.requirePlugin("WorldEdit");
+            BukkitCompatibility.requirePlugin("WorldEdit");
         }
 
         @EventHandler
@@ -136,7 +137,7 @@ public final class CommandTabFix extends BukkitAbstractModule {
     public static final class MVAddition extends SLModuleComponent<CommandTabFix> {
         @Override
         public void checkCompatibility() throws APIIncompatibleException {
-            Compatibility.requirePlugin("Multiverse-Core");
+            BukkitCompatibility.requirePlugin("Multiverse-Core");
         }
 
         @EventHandler

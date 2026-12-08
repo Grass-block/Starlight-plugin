@@ -7,13 +7,13 @@ import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.LanguageItem;
-import org.atcraftmc.starlight.api.PluginMessages;
-import org.atcraftmc.starlight.api.PluginStorage;
+import me.gb2022.starlight.api.PluginMessages;
+import me.gb2022.starlight.api.PluginStorage;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.core.command.PluginCommandExecutor;
 import org.atcraftmc.starlight.core.custom.CustomMeta;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.bukkit.Bukkit;
@@ -50,7 +50,7 @@ public final class ItemBinding extends BukkitAbstractModule implements PluginCom
 
     @Override
     public void checkCompatibility() {
-        Compatibility.requirePDC();
+        BukkitCompatibility.requirePDC();
     }
 
     @EventHandler

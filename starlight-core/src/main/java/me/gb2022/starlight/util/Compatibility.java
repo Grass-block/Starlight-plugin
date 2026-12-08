@@ -1,12 +1,10 @@
-package org.atcraftmc.starlight.core.platform;
+package me.gb2022.starlight.util;
 
 import me.gb2022.commons.compatibility.APIIncompatibleException;
-import org.bukkit.Bukkit;
 
 import java.lang.reflect.Method;
 
 public interface Compatibility {
-
     static void reversed(String msg, Runnable action) {
         try {
             action.run();
@@ -15,10 +13,6 @@ public interface Compatibility {
         }
 
         throw new APIIncompatibleException(msg);
-    }
-
-    static void requirePDC() {
-        requireClass(() -> Class.forName("org.bukkit.persistence.PersistentDataHolder"));
     }
 
     static void requireClass(ClassAssertion supplier) {
@@ -37,20 +31,6 @@ public interface Compatibility {
         }
     }
 
-    static void blackListPlatform(APIProfile... platform) {
-        for (APIProfile profile : platform) {
-            if (APIProfileTest.getAPIProfile() == profile) {
-                throw new APIIncompatibleException("Unsupported platform: " + profile.name);
-            }
-        }
-    }
-
-    static void requirePlugin(String name) {
-        if (Bukkit.getPluginManager().getPlugin(name) == null) {
-            throw new APIIncompatibleException("Plugin not found: " + name);
-        }
-    }
-
     static void assertion(boolean complete) {
         if (!complete) {
             throw new APIIncompatibleException("Assertion failed");
@@ -64,6 +44,4 @@ public interface Compatibility {
     interface ClassAssertion {
         Class<?> get() throws ClassNotFoundException;
     }
-
-
 }

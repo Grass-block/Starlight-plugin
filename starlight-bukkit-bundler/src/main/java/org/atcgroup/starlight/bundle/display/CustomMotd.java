@@ -25,7 +25,6 @@ import org.atcraftmc.starlight.core.TextSender;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.core.command.PluginCommandExecutor;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
 import org.atcraftmc.starlight.migration.MessageAccessor;
@@ -35,6 +34,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.server.ServerListPingEvent;
 import org.bukkit.util.CachedServerIcon;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -163,5 +163,4 @@ public final class CustomMotd extends BukkitAbstractModule implements PluginComm
             ProtocolLibrary.getProtocolManager().removePacketListener(this.handler);
         }
     }
-
 }

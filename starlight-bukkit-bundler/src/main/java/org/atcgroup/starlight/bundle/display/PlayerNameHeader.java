@@ -23,7 +23,6 @@ import org.atcraftmc.starlight.core.ComponentSerializer;
 import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.VisualScoreboardService;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
-import org.atcraftmc.starlight.core.platform.Compatibility;
 import org.atcraftmc.starlight.core.view.ScoreboardTrackingStateCallback;
 import org.atcraftmc.starlight.framework.module.SLCommandModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
@@ -39,6 +38,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.scoreboard.DisplaySlot;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.util.*;
 
@@ -227,9 +227,9 @@ public final class PlayerNameHeader extends SLCommandModule implements Scoreboar
         public void checkCompatibility() throws APIIncompatibleException {
             Compatibility.requireClass(() -> Class.forName("io.papermc.paper.scoreboard.numbers.NumberFormat"));
             Compatibility.assertion(StarlightBukkitCore.instance()
-                    .config()
-                    .value("quark-display:player-name-header:below-name-enable")
-                    .bool());
+                                                       .config()
+                                                       .value("quark-display:player-name-header:below-name-enable")
+                                                       .bool());
         }
 
         public Component build(Player player, MinecraftLocale locale) {

@@ -16,7 +16,7 @@ import org.atcraftmc.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.platform.APIProfile;
 import org.atcraftmc.starlight.core.platform.APIProfileTest;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.core.view.PlayerUIService;
 import org.atcraftmc.starlight.core.view.PlayerViewChannelRenderer;
 import org.atcraftmc.starlight.core.view.ScoreboardTrackingStateCallback;
@@ -483,7 +483,7 @@ public interface VisualScoreboardService extends BukkitService {
                 @SuppressWarnings("Convert2MethodRef")
                 MethodHandleO3<Scoreboard, Player, Component, Component> SET_TEAM = MethodHandle.select((ctx) -> {
                     ctx.attempt(() -> {
-                        Compatibility.blackListPlatform(APIProfile.FOLIA);
+                        BukkitCompatibility.blackListPlatform(APIProfile.FOLIA);
                         return Class.forName("org.bukkit.scoreboard.Team").getEnclosingMethod();
                     }, (s, p, pr, po) -> set(s, p, pr, po));
                     ctx.dummy((s, p, pr, po) -> {

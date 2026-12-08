@@ -1,0 +1,13 @@
+resource-pack:
+  download-endpoint: "__DEFAULT__" #use self-hosted http-server or specify full link.
+  enforce: true
+  pack-description:
+    line-1: "&aResource pack for {#server-name-plain} server."
+    line-2: "&7Auto generated and compiled pack."
+  prompt:
+    zh_cn: |
+     {#white}此资源包用于部分游戏内容的美化与修改，
+     {#white}请{#yellow}启用并允许其运行{#white}以获得更好的游戏体验。
+    en_us: |
+     {#white}This pack serves for game contents，
+     {#white}Please {#yellow}Enable{#white} it for better experience.

@@ -21,7 +21,7 @@ import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.api.event.PlayerReadyEvent;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.shared.jdbc.JDBCData;
 import org.atcraftmc.starlight.util.SingleNotificationContainer;
@@ -57,7 +57,7 @@ public final class WorldObjectFilter extends BukkitAbstractModule {
 
     @Override
     public void checkCompatibility() throws APIIncompatibleException {
-        Compatibility.requirePlugin("ProtocolLib");
+        BukkitCompatibility.requirePlugin("ProtocolLib");
     }
 
     public void notifyPlayer(Player player) {

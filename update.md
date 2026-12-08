@@ -1,5 +1,10 @@
 # Agent updates
 
+## 2026-12-05
+
+- Implemented `BindingEventManager` resolver registration by event type, with a warning and replacement when a resolver is registered for an already mapped type.
+- Added resolver lookup and event-override checks, plus listener registration and removal that scan static and instance `@EventBinding` methods and reject listeners with unresolved required event types.
+
 ## 2026-11-17
 
 - Moved JDBC driver provisioning out of the core product dependency list. Each registered JDBC driver now detects its driver class during initialization and uses the active `LibraryManager` to download, inject, and activate its own Maven artifact when absent.

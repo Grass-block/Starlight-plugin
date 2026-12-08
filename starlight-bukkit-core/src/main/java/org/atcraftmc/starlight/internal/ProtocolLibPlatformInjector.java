@@ -3,7 +3,7 @@ package org.atcraftmc.starlight.internal;
 import me.gb2022.commons.compatibility.APIIncompatibleException;
 import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.internal.platformapi.ActionBarSender;
 import org.atcraftmc.starlight.internal.platformapi.ChatSender;
@@ -14,7 +14,7 @@ public final class ProtocolLibPlatformInjector extends BukkitAbstractModule {
 
     @Override
     public void checkCompatibility() throws APIIncompatibleException {
-        Compatibility.requirePlugin("ProtocolLib");
+        BukkitCompatibility.requirePlugin("ProtocolLib");
     }
 
     @Override

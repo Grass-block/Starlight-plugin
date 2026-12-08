@@ -1,6 +1,7 @@
 package org.atcraftmc.starlight;
 
 import me.gb2022.gluon.ModularApplicationContext;
+import me.gb2022.starlight.mpl.MPLManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.starlight.config.PathManager;
@@ -11,6 +12,7 @@ import org.atcraftmc.starlight.util.dependency.LibraryManager;
 
 public final class SLPluginEnvironment {
     public static final Logger ROOT_LOGGER = LogManager.getLogger("Starlight");
+    public static MPLManager MPL_MANAGER = new MPLManager();
 
     private static PluginApplication application;
     private static SLPluginHandle plugin;

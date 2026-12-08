@@ -1,3 +1,23 @@
+## 27.0.0-snapshot-1
+
+### New features:
+
+- ResourcePackLoader can now provide enforce control and custom endpoint.
+- ResourcePackLoader can now customize prompt and pack meta.
+
+### Bug fixes
+
+- Fixed HTTP service enable when config disables it.
+
+### API changes
+
+- Removed old JDBCBasedDataService API.
+- ConfigAccessor api are moved to public core.
+- Adding MPL_API_WIRING framework. [EXPERIMENTAL]
+- Adding Composition API. [EXPERIMENTAL]
+
+---
+
 ## 26.6.5
 
 ### New features
@@ -8,6 +28,8 @@
 
 - Blocked custom recipe loading on mohist/arclight/banner/youer as their crafting API glitched.
 - Optimized library loading by skipping existing URLs.
+
+---
 
 ## 26.6.4
 

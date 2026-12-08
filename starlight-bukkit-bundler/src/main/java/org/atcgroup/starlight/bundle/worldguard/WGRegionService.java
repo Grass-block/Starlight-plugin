@@ -12,9 +12,8 @@ import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import me.gb2022.commons.compatibility.APIIncompatibleException;
 import me.gb2022.gluon.service.ApplicationService;
 import me.gb2022.gluon.service.Service;
-import me.gb2022.gluon.service.ServiceInject;
 import org.atcgroup.starlight.bundle.api.RegionKey;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
@@ -133,7 +132,7 @@ public interface WGRegionService extends Service {
 
     @Override
     default void checkCompatibility() throws APIIncompatibleException {
-        Compatibility.requirePlugin("WorldGuard");
-        Compatibility.requirePlugin("WorldEdit");
+        BukkitCompatibility.requirePlugin("WorldGuard");
+        BukkitCompatibility.requirePlugin("WorldEdit");
     }
 }

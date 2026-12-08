@@ -15,10 +15,11 @@ import org.atcraftmc.qlib.command.execute.CommandSuggestion;
 import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
-import org.atcraftmc.starlight.core.platform.Compatibility;
+import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.WeatherType;
 import org.bukkit.entity.Player;
+import me.gb2022.starlight.util.Compatibility;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +43,7 @@ public final class ClientEnvironmentSetting extends BukkitAbstractModule {
     @Override
     public void checkCompatibility() throws APIIncompatibleException {
         try {
-            Compatibility.requirePlugin("ProtocolLib");
+            BukkitCompatibility.requirePlugin("ProtocolLib");
             this.timeManager = new ProtocolLibTimeManager();
         } catch (APIIncompatibleException e) {
             Compatibility.requireMethod((() -> Player.class.getMethod("setPlayerTime", long.class, boolean.class)));
