@@ -5,8 +5,8 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
-import org.atcraftmc.starlight.shared.JDBCService;
-import org.atcraftmc.starlight.shared.jdbc.JDBCData;
+import org.starfishlab.starlight.core.JDBCService;
+import org.starfishlab.starlight.data.jdbc.JDBCData;
 
 @CommandProvider(Mail.MailCommand.class)
 public class Mail extends BukkitAbstractModule {

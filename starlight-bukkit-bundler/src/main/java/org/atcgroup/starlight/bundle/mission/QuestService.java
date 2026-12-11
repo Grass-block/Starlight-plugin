@@ -7,7 +7,7 @@ import org.atcgroup.starlight.bundle.mission.api.Quest;
 import org.atcgroup.starlight.bundle.mission.api.QuestRegistry;
 import org.atcgroup.starlight.bundle.mission.api.QuestStatus;
 import org.atcgroup.starlight.bundle.mission.api.QuestStorage;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.entity.Player;
 
 import java.util.Optional;

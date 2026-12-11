@@ -15,7 +15,7 @@ import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.command.LegacyCommandManager;
 import org.atcraftmc.qlib.texts.placeholder.GloballyPlaceHolder;
 import org.atcraftmc.qlib.util.pipe.Pipeline;
-import org.atcraftmc.starlight.PlaceHolders;
+import org.starfishlab.starlight.util.PlaceHolders;
 import org.atcraftmc.starlight.api.event.ForwardedChatEvent;
 import org.atcraftmc.starlight.core.ComponentSerializer;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
@@ -29,7 +29,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.inventory.PrepareAnvilEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 import java.util.Objects;
 import java.util.function.BiFunction;

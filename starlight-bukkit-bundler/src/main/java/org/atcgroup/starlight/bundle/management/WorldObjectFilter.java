@@ -23,7 +23,7 @@ import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
-import org.atcraftmc.starlight.shared.jdbc.JDBCData;
+import org.starfishlab.starlight.data.jdbc.JDBCData;
 import org.atcraftmc.starlight.util.SingleNotificationContainer;
 import org.bukkit.Location;
 import org.bukkit.Material;

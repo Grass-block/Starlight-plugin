@@ -9,8 +9,8 @@ import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import net.kyori.adventure.audience.Audience;
 import org.atcraftmc.qlib.language.MinecraftLocale;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.shared.AbstractLocaleService;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.core.AbstractLocaleService;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;

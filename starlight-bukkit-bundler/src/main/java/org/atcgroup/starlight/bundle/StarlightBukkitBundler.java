@@ -1,7 +1,7 @@
 package org.atcgroup.starlight.bundle;
 
-import org.atcraftmc.starlight.bundle.BundledPackageProvider;
-import org.atcraftmc.starlight.bundle.BundlerRegistry;
+import org.starfishlab.starlight.bundle.BundledPackageProvider;
+import org.starfishlab.starlight.bundle.BundlerRegistry;
 import org.atcraftmc.starlight.framework.pack.SLPackageProvider;
 
 @SLPackageProvider

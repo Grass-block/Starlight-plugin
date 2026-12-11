@@ -16,7 +16,7 @@ import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.language.Language;
 import org.atcraftmc.qlib.language.MinecraftLocale;
 import org.atcraftmc.starlight.api.event.ForwardedChatEvent;
-import org.atcraftmc.starlight.config.Configurations;
+import org.starfishlab.starlight.config.Configurations;
 import org.atcraftmc.starlight.core.ComponentSerializer;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;

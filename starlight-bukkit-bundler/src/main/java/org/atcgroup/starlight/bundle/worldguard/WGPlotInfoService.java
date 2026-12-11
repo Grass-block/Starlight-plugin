@@ -16,10 +16,10 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.command.execute.CommandSuggestion;
 import org.atcraftmc.qlib.language.LanguageItem;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.command.CoreCommand;
-import org.atcraftmc.starlight.shared.JDBCService;
-import org.atcraftmc.starlight.shared.jdbc.JDBCData;
+import org.starfishlab.starlight.core.JDBCService;
+import org.starfishlab.starlight.data.jdbc.JDBCData;
 import org.bukkit.Bukkit;
 
 import java.io.FileInputStream;

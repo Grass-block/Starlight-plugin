@@ -19,7 +19,7 @@ import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.WeatherType;
 import org.bukkit.entity.Player;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 import java.util.HashMap;
 import java.util.Map;

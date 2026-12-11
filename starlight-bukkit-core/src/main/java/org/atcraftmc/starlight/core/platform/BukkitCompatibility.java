@@ -2,7 +2,7 @@ package org.atcraftmc.starlight.core.platform;
 
 import me.gb2022.commons.compatibility.APIIncompatibleException;
 import org.bukkit.Bukkit;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 public interface BukkitCompatibility {
     static void requirePDC() {

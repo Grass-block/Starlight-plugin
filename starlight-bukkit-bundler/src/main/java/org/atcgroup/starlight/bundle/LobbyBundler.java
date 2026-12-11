@@ -6,7 +6,7 @@ import org.atcgroup.starlight.bundle.lobby.BackToSpawn;
 import org.atcgroup.starlight.bundle.lobby.DefaultInventory;
 import org.atcgroup.starlight.bundle.lobby.MapProtect;
 import org.atcgroup.starlight.bundle.lobby.PlayerProtect;
-import org.atcraftmc.starlight.framework.PluginPackageAttachment;
+import org.starfishlab.starlight.framework.PluginPackageAttachment;
 import org.atcraftmc.starlight.framework.pack.SLPackageProvider;
 
 @SLPackageProvider

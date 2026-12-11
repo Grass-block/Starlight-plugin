@@ -6,8 +6,8 @@ import me.gb2022.gluon.service.ServiceInject;
 import org.atcraftmc.qlib.texts.placeholder.GloballyPlaceHolder;
 import org.atcraftmc.qlib.texts.placeholder.PlaceHolder;
 import org.atcraftmc.qlib.texts.placeholder.StringExtraction;
-import org.atcraftmc.starlight.PlaceHolders;
-import org.atcraftmc.starlight.data.GlobalVars;
+import org.starfishlab.starlight.util.PlaceHolders;
+import org.starfishlab.starlight.util.GlobalVars;
 import org.atcraftmc.starlight.velocity.util.ServerDisplayName;
 
 import java.util.Map;

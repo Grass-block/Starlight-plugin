@@ -11,7 +11,7 @@ import org.atcraftmc.starlight.core.TextSender;
 import org.atcraftmc.starlight.framework.module.SLCommandModule;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @BukkitCommand(name = "system", permission = "-quark.management.system")
 @ApplicationModule(id = "server-info", description = "Displays server information and performance statistics")

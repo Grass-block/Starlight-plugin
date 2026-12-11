@@ -7,14 +7,14 @@ import me.gb2022.gluon.module.ApplicationModule;
 import me.gb2022.gluon.module.component.ComponentProvider;
 import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.command.LegacyCommandManager;
-import org.atcraftmc.starlight.config.FilePath;
+import org.starfishlab.starlight.config.FilePath;
 import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.framework.module.SLModuleComponent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.server.TabCompleteEvent;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 import java.io.File;
 import java.util.ArrayList;

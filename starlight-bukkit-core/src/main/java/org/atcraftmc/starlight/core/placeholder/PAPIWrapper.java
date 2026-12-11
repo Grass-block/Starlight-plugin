@@ -2,7 +2,7 @@ package org.atcraftmc.starlight.core.placeholder;
 
 import me.clip.placeholderapi.PlaceholderAPI;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 import org.bukkit.entity.Player;
 
 public interface PAPIWrapper {

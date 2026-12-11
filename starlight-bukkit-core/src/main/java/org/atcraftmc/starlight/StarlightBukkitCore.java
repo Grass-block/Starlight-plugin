@@ -18,23 +18,27 @@ import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.TextExaminer;
 import org.atcraftmc.starlight.core.command.StarlightCommandManager;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
-import org.atcraftmc.starlight.framework.BukkitServiceManager;
-import org.atcraftmc.starlight.framework.PluginApplication;
+import org.atcraftmc.starlight.framework.service.BukkitServiceManager;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.framework.PluginApplication;
 import org.atcraftmc.starlight.framework.module.BukkitModuleManager;
 import org.atcraftmc.starlight.mpl.MPLBukkitAPI;
-import org.atcraftmc.starlight.util.SLLogProvider;
+import org.starfishlab.starlight.util.SLLogProvider;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 public final class StarlightBukkitCore implements PluginApplication {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("Core");
+    public static final Logger LOGGER = org.starfishlab.starlight.SLPluginEnvironment.createLogger("Core");
     public static StarlightBukkitCore INSTANCE;
     public final LanguageAccess coreLanguage;
     private final Starlight plugin;
     private final QLibContext qLibContext;
     private final CommandManager commandManager;
+
+
+
     private final ModularApplicationContext gluonContext = StarlightBukkitCore.createContext(this);
 
     public StarlightBukkitCore(Starlight plugin) {
@@ -43,7 +47,7 @@ public final class StarlightBukkitCore implements PluginApplication {
         this.coreLanguage = this.qLibContext.language().access("starlight-core");
         this.commandManager = new StarlightCommandManager(this);
 
-        MPLBukkitAPI.init(SLPluginEnvironment.MPL_MANAGER);
+        MPLBukkitAPI.init(org.starfishlab.starlight.SLPluginEnvironment.MPL_MANAGER);
         SLPluginEnvironment.init(this.gluonContext, this);
 
         BukkitPlatform.init();

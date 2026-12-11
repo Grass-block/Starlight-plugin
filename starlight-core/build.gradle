@@ -13,23 +13,28 @@ repositories {
 }
 
 dependencies {
+    compileOnly 'org.incendo:cloud-core:2.1.0'
+    compileOnly 'org.incendo:cloud-annotations:2.1.0'
+
+    implementation gbuildLib('me.gb2022.commons:commons-nbt')
+    implementation gbuildLib('me.gb2022.commons:commons-math')
+    implementation gbuildLib('me.gb2022.commons:commons-container')
+    implementation gbuildLib('me.gb2022.commons:commons-general')
+    implementation gbuildLib('me.gb2022.commons:commons-event')
+    implementation gbuildLib('me.gb2022.commons:commons-reflection')
+    implementation gbuildLib('me.gb2022.commons:commons-compatibility')
+
+    implementation gbuildLib("me.gb2022.apm:apm-remote")
+    implementation gbuildLib("me.gb2022.apm:apm-plugin")
+    implementation gbuildLib("org.atcraftmc.qlib:qlib-bukkit")
+    implementation gbuildLib("me.gb2022:gluon-main")
+}
+
+dependencies {
     compileOnly 'net.kyori:adventure-api:4.17.0'
     compileOnly 'org.mongodb:bson:5.6.0'
 
     compileOnly projectLib('bukkit-configurations-api')
-
-    compileOnly gbuildLib('me.gb2022.commons:commons-nbt')
-    compileOnly gbuildLib('me.gb2022.commons:commons-math')
-    compileOnly gbuildLib('me.gb2022.commons:commons-container')
-    compileOnly gbuildLib('me.gb2022.commons:commons-general')
-    compileOnly gbuildLib('me.gb2022.commons:commons-event')
-    compileOnly gbuildLib('me.gb2022.commons:commons-reflection')
-    compileOnly gbuildLib('me.gb2022.commons:commons-compatibility')
-
-    compileOnly gbuildLib("me.gb2022.apm:apm-remote")
-    compileOnly gbuildLib("me.gb2022.apm:apm-plugin")
-
-    compileOnly gbuildLib("me.gb2022:gluon-main")
     compileOnly gbuildLib("org.atcraftmc.qlib:qlib-base")
 
     compileOnly 'io.netty:netty-buffer:4.1.100.Final'

@@ -1,7 +1,7 @@
 package me.gb2022.commons.jdbc;
 
 import me.gb2022.commons.jdbc.db.JDBCDatabase;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.core.JDBCService;
 
 import javax.sql.DataSource;
 import java.sql.Connection;

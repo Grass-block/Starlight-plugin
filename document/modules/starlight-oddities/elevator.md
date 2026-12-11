@@ -1,8 +1,8 @@
-# 电梯方块 <Badge>starlight-oddities:elevator</Badge>
+# 电梯方块 <Badge>starlight-customization:elevator</Badge>
 
 ## 基本信息
 
-- 命名空间id: `starlight-oddities:elevator`
+- 命名空间id: `starlight-customization:elevator`
 - 版本: `1.0.0`
 - 是否为内部模块: `否`
 - 是否默认开启: `是`
@@ -14,4 +14,6 @@
 
 ## 可配置项目
 
-无独立配置项。
+配置文件为 `starlight-customization.yml`，当前无独立配置项。
+
+电梯模块已从 `starlight-oddities` 迁移到 `starlight-customization`。已有服务器需要将电梯的模块启用设置和自定义语言条目迁移到新命名空间；方块持久化 ID `elevator` 保持不变。

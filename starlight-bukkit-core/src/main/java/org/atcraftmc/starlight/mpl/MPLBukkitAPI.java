@@ -1,10 +1,10 @@
 package org.atcraftmc.starlight.mpl;
 
-import me.gb2022.starlight.mpl.MPLManager;
-import me.gb2022.starlight.mpl.api.PermissionAPI;
-import me.gb2022.starlight.mpl.api.PlayerLocationAPI;
-import me.gb2022.starlight.mpl.api.PlayerQueryAPI;
-import me.gb2022.starlight.mpl.api.PlayerSoundAPI;
+import org.starfishlab.starlight.mpl.MPLManager;
+import org.starfishlab.starlight.mpl.api.PermissionAPI;
+import org.starfishlab.starlight.mpl.api.PlayerLocationAPI;
+import org.starfishlab.starlight.mpl.api.PlayerQueryAPI;
+import org.starfishlab.starlight.mpl.api.PlayerSoundAPI;
 
 public interface MPLBukkitAPI {
 

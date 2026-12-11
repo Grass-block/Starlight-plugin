@@ -2,8 +2,8 @@ package me.gb2022.commons.jdbc.db;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import org.atcraftmc.starlight.config.FilePath;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.config.FilePath;
+import org.starfishlab.starlight.core.JDBCService;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.HashMap;

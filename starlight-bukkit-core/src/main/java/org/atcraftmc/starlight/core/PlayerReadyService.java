@@ -6,10 +6,10 @@ import me.gb2022.gluon.service.ServiceInject;
 import me.gb2022.gluon.service.ServiceLayer;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.api.event.PlayerReadyEvent;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 

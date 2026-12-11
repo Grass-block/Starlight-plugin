@@ -3,7 +3,7 @@ package org.atcraftmc.starlight;
 import me.gb2022.commons.math.SHA;
 import me.gb2022.commons.nbt.NBT;
 import me.gb2022.commons.nbt.NBTTagCompound;
-import org.atcraftmc.starlight.util.Identifiers;
+import org.starfishlab.starlight.util.Identifiers;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

@@ -6,8 +6,8 @@ import me.gb2022.commons.reflect.Inject;
 import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.language.LanguageItem;
-import me.gb2022.starlight.api.PluginMessages;
-import me.gb2022.starlight.api.PluginStorage;
+import org.starfishlab.starlight.api.PluginMessages;
+import org.starfishlab.starlight.api.PluginStorage;
 import org.atcraftmc.starlight.core.platform.BukkitDataAccess;
 import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
@@ -15,7 +15,7 @@ import org.bukkit.Material;
 import org.bukkit.block.Dispenser;
 import org.bukkit.block.data.Directional;
 import org.bukkit.event.EventHandler;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @ApplicationModule(id = "dispenser-interaction", version = "1.0.0", description = "Enhances dispenser interaction with custom behavior")
 @AutoRegister(Registrations.SERVER_EVENT)

@@ -4,7 +4,7 @@ import me.gb2022.gluon.module.ModuleContainer;
 import me.gb2022.gluon.pack.ApplicationPackage;
 import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.StarlightBukkitCore;
-import org.atcraftmc.starlight.framework.SLPluginHandle;
+import org.starfishlab.starlight.framework.SLPluginHandle;
 
 import java.io.File;
 

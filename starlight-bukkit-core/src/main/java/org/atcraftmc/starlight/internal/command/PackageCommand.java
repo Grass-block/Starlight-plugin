@@ -15,7 +15,7 @@ import org.atcraftmc.starlight.ProductInfo;
 import org.atcraftmc.starlight.StarlightBukkitCore;
 import org.atcraftmc.starlight.core.TextSender;
 import org.atcraftmc.starlight.core.command.CoreCommand;
-import org.atcraftmc.starlight.framework.SLPluginHandle;
+import org.starfishlab.starlight.framework.SLPluginHandle;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;

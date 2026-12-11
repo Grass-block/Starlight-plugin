@@ -11,10 +11,10 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.command.execute.CommandSuggestion;
 import org.atcraftmc.qlib.language.MinecraftLocale;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.StarlightBukkitCore;
 import org.atcraftmc.starlight.core.command.CoreCommand;
-import org.atcraftmc.starlight.framework.PluginModuleAttachment;
+import org.starfishlab.starlight.framework.PluginModuleAttachment;
 import org.atcraftmc.starlight.util.IndexWriter;
 
 import java.io.File;

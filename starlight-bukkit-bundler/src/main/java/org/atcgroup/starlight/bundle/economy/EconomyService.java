@@ -7,8 +7,8 @@ import me.gb2022.gluon.service.ServiceProvider;
 import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 

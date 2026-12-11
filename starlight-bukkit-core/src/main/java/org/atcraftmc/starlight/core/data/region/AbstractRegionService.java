@@ -3,7 +3,7 @@ package org.atcraftmc.starlight.core.data.region;
 import me.gb2022.commons.jdbc.JDBCUtil;
 import me.gb2022.gluon.Debug;
 import org.atcraftmc.starlight.core.data.chunked.ChunkedObjectDataService;
-import org.atcraftmc.starlight.util.BsonCodec;
+import org.starfishlab.starlight.util.BsonCodec;
 import org.bson.BsonDocument;
 import org.bukkit.Location;
 import org.joml.Vector3d;

@@ -2,7 +2,7 @@ package org.atcraftmc.starlight.framework;
 
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.starlight.ProductInfo;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.platform.PluginUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.InvalidDescriptionException;

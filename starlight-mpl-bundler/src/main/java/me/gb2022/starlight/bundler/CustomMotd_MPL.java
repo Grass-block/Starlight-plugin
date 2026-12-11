@@ -4,9 +4,9 @@ import me.gb2022.commons.reflect.Inject;
 import me.gb2022.gluon.module.ApplicationModule;
 import net.kyori.adventure.text.Component;
 import org.atcraftmc.qlib.language.LanguageEntry;
-import org.atcraftmc.starlight.config.ConfigDataModel;
-import org.atcraftmc.starlight.config.Configurations;
-import org.atcraftmc.starlight.framework.SLAbstractModule;
+import org.starfishlab.starlight.config.ConfigDataModel;
+import org.starfishlab.starlight.config.Configurations;
+import org.starfishlab.starlight.framework.SLAbstractModule;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import javax.imageio.ImageIO;
@@ -14,7 +14,6 @@ import java.awt.image.BufferedImage;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.List;
 
 @ApplicationModule(id = "custom-motd", version = "1.0.2", description = "Customizes server's MOTD")
 public final class CustomMotd_MPL extends SLAbstractModule {

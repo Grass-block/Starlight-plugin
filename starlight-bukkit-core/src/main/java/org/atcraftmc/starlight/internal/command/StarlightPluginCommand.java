@@ -12,6 +12,7 @@ import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.TextSender;
 import org.atcraftmc.starlight.core.command.CoreCommand;
 import org.atcraftmc.starlight.migration.QuarkDataImporter;
+import org.atcraftmc.starlight.mpl.BukkitActorHandle;
 
 @BukkitCommand(name = "starlight", permission = "+starlight.command.core", subCommands = {ConfigCommand.class, LanguageCommand.class, ModuleCommand.class, GlobalVarsCommand.class, PackageCommand.class, StarlightPluginCommand.ReloadCommand.class, DebugCommand.class, LibraryCommand.class, DataGenCommand.class})
 public final class StarlightPluginCommand extends CoreCommand {
@@ -20,31 +21,12 @@ public final class StarlightPluginCommand extends CoreCommand {
 
     @Override
     public void execute(CommandExecution context) {
-        var l = StarlightBukkitCore.instance().coreLanguage();
 
         switch (context.requireEnum(0, "info", "stats", "sync-commands", "update-data")) {
             case "info" -> ProductInfo.sendInfoDisplay(context.getSender());
             case "stats" -> ProductInfo.sendStatsDisplay(context.getSender());
-            case "update-data" -> {
-                var id = context.requireArgumentAt(1);
-
-
-                if (!QuarkDataImporter.has(id)) {
-                    l.item("data-update:none").send(QLib.audience(context.getSender()), id);
-                    return;
-                }
-
-                l.item("data-update:start").send(QLib.audience(context.getSender()), id);
-
-                QLib.task().async().run(() -> {
-                    QuarkDataImporter.runDataUpdater(id);
-                    l.item("data-update:done").send(QLib.audience(context.getSender()));
-                });
-            }
-            case "sync-commands" -> {
-                LegacyCommandManager.sync();
-                l.item("command:sync-commands").send(QLib.audience(context.getSender()));
-            }
+            case "update-data" -> InternalCommands.updateData(BukkitActorHandle.wrap(context.getSender()),context.requireEnum(1));
+            case "sync-commands" -> InternalCommands.syncCommands(BukkitActorHandle.wrap(context.getSender()));
         }
     }
 

@@ -8,7 +8,7 @@ import org.atcraftmc.starlight.api.event.PlayerViewInitEvent;
 import org.atcraftmc.starlight.api.event.ui.PlayerUIDismountEvent;
 import org.atcraftmc.starlight.api.event.ui.PlayerUIMountEvent;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

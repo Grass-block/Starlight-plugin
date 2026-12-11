@@ -2,7 +2,7 @@ package me.gb2022.commons.jdbc;
 
 import me.gb2022.commons.jdbc.source.SQLMappedDataSource;
 import me.gb2022.commons.jdbc.source.SQLMapper;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.core.JDBCService;
 
 import javax.sql.DataSource;
 

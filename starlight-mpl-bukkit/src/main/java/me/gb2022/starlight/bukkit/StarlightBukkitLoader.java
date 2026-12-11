@@ -1,12 +1,6 @@
 package me.gb2022.starlight.bukkit;
 
-import me.gb2022.starlight.bukkit.api.MPLBukkitAPI;
-import me.gb2022.starlight.bukkit.binder.MPLBukkitBinders;
-import org.bukkit.plugin.java.JavaPlugin;
-import me.gb2022.starlight.StarlightMPLCore;
-import me.gb2022.starlight.mpl.APIEnvironment;
-import me.gb2022.starlight.mpl.MPLManager;
-
+/*
 public final class StarlightBukkitLoader extends JavaPlugin {
     private static StarlightBukkitLoader instance;
     private final StarlightMPLCore handle = new StarlightMPLCore();
@@ -31,3 +25,5 @@ public final class StarlightBukkitLoader extends JavaPlugin {
         //todo: unload core
     }
 }
+
+ */

@@ -1,7 +1,7 @@
 package org.atcraftmc.starlight.velocity.framework;
 
 import me.gb2022.gluon.Registrations;
-import org.atcraftmc.starlight.util.PluginAutoRegManager;
+import org.starfishlab.starlight.util.PluginAutoRegManager;
 import org.atcraftmc.starlight.velocity.util.VelocityUtil;
 
 public final class VelocityAutoRegManager extends PluginAutoRegManager {

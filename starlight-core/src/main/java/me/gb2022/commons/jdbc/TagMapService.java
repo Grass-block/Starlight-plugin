@@ -4,7 +4,7 @@ import me.gb2022.commons.jdbc.source.SQLMappedDataSource;
 import me.gb2022.commons.jdbc.source.SQLMapper;
 import me.gb2022.commons.jdbc.source.WrappedDataSource;
 import me.gb2022.commons.jdbc.trait.TagMap;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.core.JDBCService;
 
 import javax.sql.DataSource;
 import java.sql.Connection;

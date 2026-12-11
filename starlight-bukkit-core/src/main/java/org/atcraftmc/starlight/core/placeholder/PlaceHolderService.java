@@ -7,8 +7,8 @@ import org.atcraftmc.qlib.texts.placeholder.GloballyPlaceHolder;
 import org.atcraftmc.qlib.texts.placeholder.ObjectivePlaceHolder;
 import org.atcraftmc.qlib.texts.placeholder.PlaceHolder;
 import org.atcraftmc.qlib.texts.placeholder.StringExtraction;
-import org.atcraftmc.starlight.PlaceHolders;
-import org.atcraftmc.starlight.data.GlobalVars;
+import org.starfishlab.starlight.util.PlaceHolders;
+import org.starfishlab.starlight.util.GlobalVars;
 import org.bukkit.entity.Player;
 
 import java.util.Map;

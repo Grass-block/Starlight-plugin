@@ -67,6 +67,6 @@ public final class StarlightCommandManager extends CommandManager {
 
     @Override
     public String getCommandNamespace() {
-        return "quark";
+        return "starlight";
     }
 }

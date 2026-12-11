@@ -48,9 +48,10 @@ dependencies {
     implementation projectLib('adventure-platform-facet-4.4.1')
 }
 
-//integrated
+//platform shared
 dependencies {
-    implementation project(":starlight-core")
+    implementation 'org.incendo:cloud-core:2.1.0'
+    implementation 'org.incendo:cloud-annotations:2.1.0'
 
     implementation gbuildLib('me.gb2022.commons:commons-nbt')
     implementation gbuildLib('me.gb2022.commons:commons-math')
@@ -64,6 +65,10 @@ dependencies {
     implementation gbuildLib("me.gb2022.apm:apm-plugin")
     implementation gbuildLib("org.atcraftmc.qlib:qlib-bukkit")
     implementation gbuildLib("me.gb2022:gluon-main")
+}
+
+dependencies {
+    implementation project(":starlight-core")
 
     implementation projectLib("pluginsX")
 

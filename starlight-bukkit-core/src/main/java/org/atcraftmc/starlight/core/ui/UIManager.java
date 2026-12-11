@@ -7,7 +7,7 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.starlight.core.command.CoreCommand;
 import org.atcraftmc.starlight.core.command.StarlightCommandManager;
 import org.atcraftmc.starlight.core.ui.builder.UIBuilder;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 

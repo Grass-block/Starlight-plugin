@@ -13,7 +13,7 @@ import org.atcraftmc.starlight.core.ui.TextRenderer;
 import org.atcraftmc.starlight.core.ui.UI;
 import org.atcraftmc.starlight.core.ui.providing.GUIProvider;
 import org.atcraftmc.starlight.core.ui.view.InventoryUIView;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.BlockCommandSender;

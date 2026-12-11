@@ -3,7 +3,7 @@ package org.atcraftmc.starlight.velocity.framework;
 import me.gb2022.gluon.module.AbstractModule;
 import org.atcraftmc.qlib.config.ConfigEntry;
 import org.atcraftmc.qlib.language.LanguageEntry;
-import org.atcraftmc.starlight.framework.PluginModuleAttachment;
+import org.starfishlab.starlight.framework.PluginModuleAttachment;
 
 public abstract class VelocityAbstractModule extends AbstractModule implements VelocityModule {
     private LanguageEntry language;

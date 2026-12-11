@@ -18,8 +18,8 @@ import org.atcraftmc.starlight.api.event.ClientLocaleChangeEvent;
 import org.atcraftmc.starlight.core.command.CoreCommand;
 import org.atcraftmc.starlight.core.command.StarlightCommandManager;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
-import org.atcraftmc.starlight.framework.BukkitService;
-import org.atcraftmc.starlight.shared.LocaleService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
+import org.starfishlab.starlight.core.LocaleService;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -30,8 +30,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-
-import static org.atcraftmc.starlight.StarlightBukkitCore.LOGGER;
 
 @ApplicationService(id = "locale-service", impl = BukkitLocaleService.class, export = true)
 @SuppressWarnings({"Convert2MethodRef", "deprecation"})//For optional func and not-std languages

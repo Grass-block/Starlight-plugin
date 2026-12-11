@@ -14,7 +14,7 @@ import org.atcgroup.starlight.bundle.sideload.InventoryMenu;
 import org.atcgroup.starlight.bundle.sideload.RecipeLoader;
 import org.atcgroup.starlight.bundle.sideload.ResourcePackLoader;
 import org.atcgroup.starlight.bundle.utilities.*;
-import org.atcraftmc.starlight.framework.PluginPackageAttachment;
+import org.starfishlab.starlight.framework.PluginPackageAttachment;
 import org.atcraftmc.starlight.framework.pack.SLPackageProvider;
 
 @SLPackageProvider

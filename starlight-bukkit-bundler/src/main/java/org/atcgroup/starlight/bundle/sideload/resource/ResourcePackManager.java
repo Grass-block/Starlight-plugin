@@ -2,7 +2,7 @@ package org.atcgroup.starlight.bundle.sideload.resource;
 
 import me.gb2022.commons.file.FilePath;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

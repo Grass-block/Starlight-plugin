@@ -8,8 +8,8 @@ import org.apache.ibatis.mapping.Environment;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.transaction.jdbc.JdbcTransactionFactory;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.core.JDBCService;
 
 import javax.sql.DataSource;
 import java.io.Closeable;

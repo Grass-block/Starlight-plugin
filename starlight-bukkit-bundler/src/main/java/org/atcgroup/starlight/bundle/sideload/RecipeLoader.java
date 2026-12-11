@@ -6,7 +6,7 @@ import me.gb2022.commons.reflect.Inject;
 import me.gb2022.gluon.module.ApplicationModule;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.starlight.Starlight;
-import org.atcraftmc.starlight.config.Configurations;
+import org.starfishlab.starlight.config.Configurations;
 import org.atcraftmc.starlight.core.crafting.RecipeBuilder;
 import org.atcraftmc.starlight.core.crafting.RecipeManager;
 import org.atcraftmc.starlight.core.platform.APIProfile;
@@ -21,7 +21,7 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 import java.util.*;
 import java.util.function.Supplier;

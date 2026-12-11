@@ -1,7 +1,7 @@
 package org.atcraftmc.starlight.velocity.util;
 
 import net.kyori.adventure.text.Component;
-import org.atcraftmc.starlight.config.Configurations;
+import org.starfishlab.starlight.config.Configurations;
 
 import java.util.HashMap;
 import java.util.Map;

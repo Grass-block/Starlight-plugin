@@ -18,7 +18,7 @@ import org.atcraftmc.starlight.core.view.UITrackingStateCallback;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.bukkit.entity.Player;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @AutoRegister({Registrations.SERVER_EVENT, PlayerUIService.TRACKING})
 @ApplicationModule(id = "custom-scoreboard", version = "0.2", description = "Renders a custom scoreboard for players")

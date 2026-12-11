@@ -2,8 +2,8 @@ package me.gb2022.commons.jdbc.db;
 
 import me.gb2022.commons.jdbc.JDBCUtil;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.util.dependency.GradleDependency;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.util.dependency.GradleDependency;
 
 import javax.sql.DataSource;
 import java.util.ArrayList;

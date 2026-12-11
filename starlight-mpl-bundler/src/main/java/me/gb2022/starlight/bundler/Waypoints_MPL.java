@@ -6,20 +6,20 @@ import me.gb2022.gluon.module.ApplicationModule;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.LanguageItem;
-import org.atcraftmc.starlight.framework.SLAbstractModule;
-import org.atcraftmc.starlight.util.ConfigAccessor;
-import me.gb2022.starlight.api.PluginMessages;
-import me.gb2022.starlight.api.PluginStorage;
-import me.gb2022.starlight.internal.Waypoint;
-import me.gb2022.starlight.internal.WaypointService;
-import me.gb2022.starlight.mpl.APIEnvironment;
-import me.gb2022.starlight.mpl.MPLManager;
-import me.gb2022.starlight.mpl.CompositionRequired;
-import me.gb2022.starlight.mpl.WireAPI;
-import me.gb2022.starlight.mpl.api.PermissionAPI;
-import me.gb2022.starlight.mpl.api.PlayerHandle;
-import me.gb2022.starlight.mpl.api.PlayerLocationAPI;
-import me.gb2022.starlight.mpl.api.PlayerSoundAPI;
+import org.starfishlab.starlight.framework.SLAbstractModule;
+import org.starfishlab.starlight.util.ConfigAccessor;
+import org.starfishlab.starlight.api.PluginMessages;
+import org.starfishlab.starlight.api.PluginStorage;
+import org.starfishlab.starlight.data.Waypoint;
+import org.starfishlab.starlight.data.WaypointService;
+import org.starfishlab.starlight.mpl.APIEnvironment;
+import org.starfishlab.starlight.mpl.MPLManager;
+import org.starfishlab.starlight.mpl.CompositionRequired;
+import org.starfishlab.starlight.mpl.WireAPI;
+import org.starfishlab.starlight.mpl.api.PermissionAPI;
+import org.starfishlab.starlight.mpl.api.ActorHandle;
+import org.starfishlab.starlight.mpl.api.PlayerLocationAPI;
+import org.starfishlab.starlight.mpl.api.PlayerSoundAPI;
 
 import java.sql.SQLException;
 import java.util.Set;
@@ -127,7 +127,7 @@ public final class Waypoints_MPL extends SLAbstractModule {
         }
     }
 
-    public void attemptTeleport(PlayerHandle player, String name) {
+    public void attemptTeleport(ActorHandle player, String name) {
         try {
             if (!this.service.existName(name)) {
                 this.language.item("not-exist").send(player.audience(), name);

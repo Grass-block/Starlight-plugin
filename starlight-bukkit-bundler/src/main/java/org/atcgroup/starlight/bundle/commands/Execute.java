@@ -15,7 +15,7 @@ import org.atcraftmc.starlight.framework.module.SLCommandModule;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @ApplicationModule(id = "command-exec", description = "Executes commands as other entities or players")
 @AutoRegister(Registrations.SERVER_EVENT)

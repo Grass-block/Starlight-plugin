@@ -18,7 +18,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @ApplicationModule(version = "1.0.3", id = "lobby-map-protect", description = "Protects the lobby world from building and griefing")
 @AutoRegister(Registrations.SERVER_EVENT)

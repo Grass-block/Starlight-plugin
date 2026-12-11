@@ -1,15 +1,15 @@
 package org.atcraftmc.starlight.mpl;
 
-import me.gb2022.starlight.mpl.api.PermissionAPI;
-import me.gb2022.starlight.mpl.api.PlayerHandle;
+import org.starfishlab.starlight.mpl.api.ActorHandle;
+import org.starfishlab.starlight.mpl.api.PermissionAPI;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 public final class BukkitPermissionAPI implements PermissionAPI {
 
     @Override
-    public boolean testPermission(PlayerHandle player, Permission permission) {
-        return ((BukkitPlayerHandle) player).getHandle().hasPermission(permission.getName());
+    public boolean testPermission(ActorHandle player, Permission permission) {
+        return (((BukkitActorHandle) player).getHandle()).hasPermission(permission.getName());
     }
 
     @Override

@@ -1,7 +1,7 @@
 package org.atcraftmc.starlight.mpl;
 
-import me.gb2022.starlight.mpl.api.PlayerHandle;
-import me.gb2022.starlight.mpl.api.PlayerQueryAPI;
+import org.starfishlab.starlight.mpl.api.ActorHandle;
+import org.starfishlab.starlight.mpl.api.PlayerQueryAPI;
 import org.bukkit.Bukkit;
 
 import java.util.Optional;
@@ -11,22 +11,22 @@ import java.util.stream.Collectors;
 
 public final class BukkitPlayerQueryAPI implements PlayerQueryAPI {
     @Override
-    public Set<PlayerHandle> getOnlinePlayers() {
-        return Bukkit.getOnlinePlayers().stream().map(BukkitPlayerHandle::new).collect(Collectors.toSet());
+    public Set<ActorHandle> getOnlinePlayers() {
+        return Bukkit.getOnlinePlayers().stream().map(BukkitActorHandle::new).collect(Collectors.toSet());
     }
 
     @Override
-    public Set<PlayerHandle> getOfflinePlayers() {
-        return Bukkit.getOnlinePlayers().stream().map(BukkitPlayerHandle::new).collect(Collectors.toSet());
+    public Set<ActorHandle> getOfflinePlayers() {
+        return Bukkit.getOnlinePlayers().stream().map(BukkitActorHandle::new).collect(Collectors.toSet());
     }
 
     @Override
-    public Optional<PlayerHandle> getPlayer(String name) {
-        return Optional.ofNullable(Bukkit.getPlayerExact(name)).map(BukkitPlayerHandle::new);
+    public Optional<ActorHandle> getPlayer(String name) {
+        return Optional.ofNullable(Bukkit.getPlayerExact(name)).map(BukkitActorHandle::new);
     }
 
     @Override
-    public Optional<PlayerHandle> getPlayer(UUID uuid) {
-        return Optional.ofNullable(Bukkit.getPlayer(uuid)).map(BukkitPlayerHandle::new);
+    public Optional<ActorHandle> getPlayer(UUID uuid) {
+        return Optional.ofNullable(Bukkit.getPlayer(uuid)).map(BukkitActorHandle::new);
     }
 }

@@ -1,11 +1,11 @@
 package org.atcraftmc.starlight.framework.module;
 import org.atcraftmc.starlight.core.data.BanEntryService;
-import me.gb2022.starlight.internal.WaypointService;
+import org.starfishlab.starlight.data.WaypointService;
 import org.atcraftmc.starlight.core.data.region.SimpleRegionService;
 import org.atcraftmc.starlight.core.permission.PermissionService;
-import org.atcraftmc.starlight.shared.JDBCService;
-import org.atcraftmc.starlight.shared.jdbc.flex.FlexibleMapService;
-import org.atcraftmc.starlight.util.PluginDependencyInjector;
+import org.starfishlab.starlight.core.JDBCService;
+import org.starfishlab.starlight.data.jdbc.flex.FlexibleMapService;
+import org.starfishlab.starlight.util.PluginDependencyInjector;
 import org.bukkit.permissions.Permission;
 import org.bukkit.plugin.Plugin;
 

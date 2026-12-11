@@ -1,6 +1,6 @@
 package org.atcraftmc.starlight.velocity;
 
-import org.atcraftmc.starlight.bundle.BundlerRegistry;
+import org.starfishlab.starlight.bundle.BundlerRegistry;
 
 @BundlerRegistry
 public interface StarlightVelocityBundler {

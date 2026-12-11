@@ -17,7 +17,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @ApplicationModule(id = "geyser-skin-redirect", description = "Redirects Bedrock player skins via Geyser integration")
 @AutoRegister({Registrations.SERVER_EVENT})

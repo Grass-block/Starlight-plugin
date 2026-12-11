@@ -5,8 +5,8 @@ import me.gb2022.commons.math.SHA;
 import me.gb2022.commons.nbt.NBT;
 import me.gb2022.commons.nbt.NBTTagCompound;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.util.Identifiers;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.util.Identifiers;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 

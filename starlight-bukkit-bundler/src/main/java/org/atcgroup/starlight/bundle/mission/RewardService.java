@@ -10,7 +10,7 @@ import org.apache.logging.log4j.Logger;
 import org.atcgroup.starlight.bundle.mission.reward.Reward;
 import org.atcgroup.starlight.bundle.mission.reward.RewardInstance;
 import org.atcgroup.starlight.bundle.mission.reward.RewardProviderRegistry;
-import org.atcraftmc.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.SLPluginEnvironment;
 import org.bukkit.Bukkit;
 
 import java.sql.*;

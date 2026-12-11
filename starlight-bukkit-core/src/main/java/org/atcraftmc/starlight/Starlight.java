@@ -9,21 +9,22 @@ import org.atcraftmc.qlib.command.LegacyCommandManager;
 import org.atcraftmc.qlib.config.Queries;
 import org.atcraftmc.qlib.config.YamlUtil;
 import org.atcraftmc.starlight.api.event.CoreEvent;
-import org.atcraftmc.starlight.bundle.BundledPackageProvider;
-import org.atcraftmc.starlight.config.PathManager;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.bundle.BundledPackageProvider;
+import org.starfishlab.starlight.config.PathManager;
 import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.platform.APIProfileTest;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
 import org.atcraftmc.starlight.core.platform.PluginUtil;
-import org.atcraftmc.starlight.framework.PluginPackageManager;
+import org.starfishlab.starlight.framework.PluginPackageManager;
 import org.atcraftmc.starlight.framework.SLPackageManager;
-import org.atcraftmc.starlight.framework.SLPluginHandle;
+import org.starfishlab.starlight.framework.SLPluginHandle;
 import org.atcraftmc.starlight.internal.command.InternalCommands;
 import org.atcraftmc.starlight.metrics.Metrics;
-import org.atcraftmc.starlight.util.ProductMetadata;
-import org.atcraftmc.starlight.util.dependency.GradleDependency;
-import org.atcraftmc.starlight.util.dependency.LibraryManager;
-import org.atcraftmc.starlight.util.dependency.MavenRepo;
+import org.starfishlab.starlight.util.ProductMetadata;
+import org.starfishlab.starlight.util.dependency.GradleDependency;
+import org.starfishlab.starlight.util.dependency.LibraryManager;
+import org.starfishlab.starlight.util.dependency.MavenRepo;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -46,7 +47,7 @@ import java.util.UUID;
  */
 public final class Starlight extends BukkitPluginConcept implements SLPluginHandle {
     public static final String BUNDLE_LOADER = "org.atcgroup.starlight.bundle.StarlightBukkitBundler";
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("Core");
+    public static final Logger LOGGER = org.starfishlab.starlight.SLPluginEnvironment.createLogger("Core");
     private final ProductMetadata metadata = ProductMetadata.createFromResource(this);
     private final BundledPackageProvider bundledPackageProvider = new BundledPackageProvider(() -> Class.forName(BUNDLE_LOADER));
     private LibraryManager libraryManager;
@@ -58,7 +59,7 @@ public final class Starlight extends BukkitPluginConcept implements SLPluginHand
     private StarlightBukkitCore core;
 
     public Starlight() {
-        SLPluginEnvironment.init(this, "starlight-core", new PathManager("starlight"));
+        org.starfishlab.starlight.SLPluginEnvironment.init(this, "starlight-core", new PathManager("starlight"));
     }
 
     public static void prepareReload() {
@@ -113,7 +114,7 @@ public final class Starlight extends BukkitPluginConcept implements SLPluginHand
     }
 
     public static Starlight instance() {
-        return ((Starlight) SLPluginEnvironment.getPlugin());
+        return ((Starlight) org.starfishlab.starlight.SLPluginEnvironment.getPlugin());
     }
 
 
@@ -167,7 +168,7 @@ public final class Starlight extends BukkitPluginConcept implements SLPluginHand
         LOGGER.info(" - metrics: {}", metrics);
         LOGGER.info(" - disabled package: {}", rejection);
 
-        SLPluginEnvironment.setDebug(config.getBoolean("config.plugin.debug"));
+        org.starfishlab.starlight.SLPluginEnvironment.setDebug(config.getBoolean("config.plugin.debug"));
 
         this.initializeLibraries();
         this.loadFullJar();

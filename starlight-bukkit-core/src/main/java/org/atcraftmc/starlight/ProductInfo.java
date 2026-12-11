@@ -6,7 +6,7 @@ import org.atcraftmc.starlight.core.TextSender;
 import org.atcraftmc.starlight.core.placeholder.BukkitPlaceHolders;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
 import org.atcraftmc.starlight.internal.ProductService;
-import org.atcraftmc.starlight.util.version.VersionInfo;
+import org.starfishlab.starlight.util.version.VersionInfo;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;

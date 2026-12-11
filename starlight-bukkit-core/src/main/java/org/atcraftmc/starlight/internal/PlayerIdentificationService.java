@@ -2,8 +2,8 @@ package org.atcraftmc.starlight.internal;
 
 import me.gb2022.gluon.service.*;
 import org.atcraftmc.starlight.Starlight;
-import org.atcraftmc.starlight.framework.BukkitService;
-import org.atcraftmc.starlight.util.Identifiers;
+import org.atcraftmc.starlight.framework.service.BukkitService;
+import org.starfishlab.starlight.util.Identifiers;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;

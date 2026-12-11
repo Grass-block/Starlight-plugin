@@ -1,10 +1,10 @@
 package org.atcraftmc.starlight.velocity.framework;
 
 import me.gb2022.gluon.ModularApplicationContext;
-import org.atcraftmc.starlight.framework.PluginModuleManager;
-import org.atcraftmc.starlight.util.PluginAutoRegManager;
-import org.atcraftmc.starlight.util.PluginDependencyInjector;
-import me.gb2022.starlight.mpl.MPLManager;
+import org.starfishlab.starlight.framework.PluginModuleManager;
+import org.starfishlab.starlight.util.PluginAutoRegManager;
+import org.starfishlab.starlight.util.PluginDependencyInjector;
+import org.starfishlab.starlight.mpl.MPLManager;
 
 public final class VelocityModuleManager extends PluginModuleManager {
     public VelocityModuleManager(ModularApplicationContext context) {

@@ -3,7 +3,7 @@ package org.atcraftmc.starlight.internal;
 import me.gb2022.commons.math.SHA;
 import me.gb2022.gluon.service.ApplicationService;
 import me.gb2022.gluon.service.ServiceInject;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 
 import java.net.InetAddress;
 import java.net.NetworkInterface;

@@ -11,10 +11,9 @@ import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.core.command.StarlightCommandManager;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
 import org.atcraftmc.starlight.framework.ModuleCommandHolder;
-import org.atcraftmc.starlight.framework.PluginModuleManager;
-import org.atcraftmc.starlight.util.PluginAutoRegManager;
-import org.atcraftmc.starlight.util.PluginDependencyInjector;
-import me.gb2022.starlight.mpl.MPLManager;
+import org.starfishlab.starlight.framework.PluginModuleManager;
+import org.starfishlab.starlight.util.PluginAutoRegManager;
+import org.starfishlab.starlight.util.PluginDependencyInjector;
 
 public final class BukkitModuleManager extends PluginModuleManager {
     public BukkitModuleManager(ModularApplicationContext context) {

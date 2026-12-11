@@ -15,7 +15,7 @@ import org.atcgroup.starlight.bundle.music.MusicPlayer;
 import org.atcgroup.starlight.bundle.music.MusicService;
 import org.atcgroup.starlight.bundle.oddities.ChinesePeopleCanFly;
 import org.atcgroup.starlight.bundle.oddities.CustomVehicle;
-import org.atcgroup.starlight.bundle.oddities.Elevator;
+import org.atcgroup.starlight.bundle.customization.Elevator;
 import org.atcgroup.starlight.bundle.tweaks.*;
 import org.atcgroup.starlight.bundle.warp.BackToDeath;
 import org.atcgroup.starlight.bundle.warp.RTP;
@@ -23,10 +23,10 @@ import org.atcgroup.starlight.bundle.warp.TPA;
 import org.atcgroup.starlight.bundle.warp.Waypoints;
 import org.atcgroup.starlight.bundle.worldguard.*;
 import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
-import org.atcraftmc.starlight.framework.PluginPackageAttachment;
+import org.starfishlab.starlight.framework.PluginPackageAttachment;
 import org.atcraftmc.starlight.framework.pack.SLPackageProvider;
 import org.bukkit.Bukkit;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @SLPackageProvider
 public interface ExtensionBundler {
@@ -87,10 +87,24 @@ public interface ExtensionBundler {
         i.language("/starlight-oddities", "ru_ru");
         i.language("/starlight-oddities", "zh_tw");
 
-        b.module(Elevator.class);
         b.module(ChinesePeopleCanFly.class);
 
         b.module(CustomVehicle.class);
+    }
+
+    @ApplicationPackageProvider(id = "starlight-customization")
+    static void customization(ContentBuilder b) {
+        var p = b.getAttachment(PluginPackageAttachment.class);
+
+        b.module(Elevator.class);
+
+        p.config("starlight-customization");
+        p.language("/starlight-customization", "zh_cn");
+        p.language("/starlight-customization", "zh_tw");
+        p.language("/starlight-customization", "en_us");
+        p.language("/starlight-customization", "fr_fr");
+        p.language("/starlight-customization", "ja_jp");
+        p.language("/starlight-customization", "ru_ru");
     }
 
     @ApplicationPackageProvider(id = "starlight-music")

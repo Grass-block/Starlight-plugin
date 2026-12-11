@@ -13,7 +13,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import me.gb2022.starlight.util.Compatibility;
+import org.starfishlab.starlight.util.Compatibility;
 
 @ApplicationModule(id = "portable-functional-blocks", description = "Opens functional block GUIs from hand-held items")
 @AutoRegister(Registrations.SERVER_EVENT)

@@ -11,8 +11,8 @@ import me.gb2022.commons.reflect.AutoRegister;
 import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
-import org.atcraftmc.starlight.APMChannels;
-import org.atcraftmc.starlight.shared.RemoteMessageService;
+import org.starfishlab.starlight.api.APMChannels;
+import org.starfishlab.starlight.core.RemoteMessageService;
 import org.atcraftmc.starlight.velocity.framework.VelocityAbstractModule;
 import org.atcraftmc.starlight.velocity.util.ServerDisplayName;
 

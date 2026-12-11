@@ -1,5 +1,6 @@
 package me.gb2022.starlight.bukkit.binder;
 
+/*
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.events.PacketAdapter;
@@ -77,3 +78,6 @@ public final class CustomMotdImpl implements Listener {
         }
     }
 }
+
+
+ */

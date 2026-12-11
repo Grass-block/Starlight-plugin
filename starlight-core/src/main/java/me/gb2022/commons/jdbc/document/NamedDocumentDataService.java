@@ -10,7 +10,7 @@ import me.gb2022.commons.jdbc.JDBCUtil;
 import me.gb2022.commons.jdbc.source.SQLMappedDataSource;
 import me.gb2022.commons.jdbc.source.SQLMapper;
 import me.gb2022.commons.math.SHA;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.core.JDBCService;
 import org.jetbrains.annotations.NotNull;
 
 import javax.sql.DataSource;

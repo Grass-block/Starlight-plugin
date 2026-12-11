@@ -9,7 +9,7 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.command.assertion.NumberLimitation;
 import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.command.execute.CommandSuggestion;
-import org.atcraftmc.starlight.data.assets.AssetGroup;
+import org.starfishlab.starlight.data.assets.AssetGroup;
 import org.atcraftmc.starlight.framework.module.SLCommandModule;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

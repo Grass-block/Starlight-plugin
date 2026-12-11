@@ -10,7 +10,7 @@ import org.apache.ibatis.executor.BatchResult;
 import org.apache.ibatis.session.ResultHandler;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
-import org.atcraftmc.starlight.shared.JDBCService;
+import org.starfishlab.starlight.core.JDBCService;
 
 import javax.sql.DataSource;
 import java.io.Serializable;

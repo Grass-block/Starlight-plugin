@@ -2,8 +2,8 @@ package org.atcraftmc.starlight.mpl;
 
 import me.gb2022.commons.reflect.method.MethodHandle;
 import me.gb2022.commons.reflect.method.MethodHandleRO1;
-import me.gb2022.starlight.mpl.api.PlayerHandle;
-import me.gb2022.starlight.mpl.api.PlayerLocationAPI;
+import org.starfishlab.starlight.mpl.api.ActorHandle;
+import org.starfishlab.starlight.mpl.api.PlayerLocationAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -22,16 +22,16 @@ public final class BukkitLocationAPI implements PlayerLocationAPI {
     });
 
     @Override
-    public CompletableFuture<?> teleport(PlayerHandle handle, Location location) {
+    public CompletableFuture<?> teleport(ActorHandle handle, Location location) {
         var world = Bukkit.getWorld(location.getWorld());
         var loc = new org.bukkit.Location(world, location.getX(), location.getY(), location.getZ(), location.getYaw(), location.getPitch());
 
-        return TELEPORT.invoke(((BukkitPlayerHandle) handle).getHandle(), loc);
+        return TELEPORT.invoke(((BukkitActorHandle) handle).getHandleAsPlayer(), loc);
     }
 
     @Override
-    public Location getLocation(PlayerHandle handle) {
-        var loc = ((BukkitPlayerHandle) handle).getHandle().getLocation();
+    public Location getLocation(ActorHandle handle) {
+        var loc = ((BukkitActorHandle) handle).getHandleAsPlayer().getLocation();
 
         var world = loc.getWorld().getName();
         var x = loc.getX();

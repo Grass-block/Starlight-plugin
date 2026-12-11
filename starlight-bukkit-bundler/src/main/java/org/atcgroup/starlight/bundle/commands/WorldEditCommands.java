@@ -1,6 +1,7 @@
 package org.atcgroup.starlight.bundle.commands;
 
 import com.sk89q.worldedit.EditSession;
+import com.sk89q.worldedit.IncompleteRegionException;
 import com.sk89q.worldedit.MaxChangedBlocksException;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
@@ -24,16 +25,27 @@ import org.atcraftmc.starlight.core.platform.BukkitCompatibility;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.enginehub.piston.inject.InjectedValueAccess;
 import org.enginehub.piston.inject.Key;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 @ApplicationModule(id = "world-edit-commands", description = "Provides WorldEdit utility commands.")
-@CommandProvider({WorldEditCommands.MirrorCommand.class, WorldEditCommands.MirrorRotateCommand.class, WorldEditCommands.DrainWaterCommand.class, WorldEditCommands.FastBrushCommand.class, WorldEditCommands.BoxOutlineCommand.class})
+@CommandProvider({
+        WorldEditCommands.MirrorCommand.class,
+        WorldEditCommands.MirrorRotateCommand.class,
+        WorldEditCommands.DrainWaterCommand.class,
+        WorldEditCommands.FastBrushCommand.class,
+        WorldEditCommands.BoxOutlineCommand.class,
+        WorldEditCommands.DeleteTreeCommand.class,
+        //WorldEditCommands.PersistMirrorCommand.class,
+})
 public final class WorldEditCommands extends BukkitAbstractModule {
     @Override
     public void checkCompatibility() throws APIIncompatibleException {
@@ -55,6 +67,66 @@ public final class WorldEditCommands extends BukkitAbstractModule {
         @Override
         public <T> @NotNull Optional<T> injectedValue(@NotNull Key<T> key, @NotNull InjectedValueAccess injectedValueAccess) {
             return (Optional<T>) Optional.ofNullable(this.get(key.getTypeToken().getRawType()));
+        }
+    }
+
+    @BukkitCommand(name = "persist-mirror", permission = "-worldedit.region.mirror")
+    public static final class PersistMirrorCommand extends ModuleCommand<WorldEditCommands> {
+        @Override
+        public void suggest(CommandSuggestion suggestion) {
+            suggestion.suggest(0, "x-axis", "z-axis", "quad");
+        }
+
+        @Override
+        public void execute(CommandExecution context) {
+            var player = context.requireSenderAsPlayer();
+            var mode = context.requireEnum(0, "x-axis", "z-axis", "quad");
+            var wePlayer = BukkitAdapter.adapt(player);
+
+            try {
+                var region = WorldEdit.getInstance().getSessionManager().get(wePlayer).getSelection(wePlayer.getWorld());
+
+                if (region.getWidth() % 2 == 0 || region.getHeight() % 2 == 0 || region.getLength() % 2 == 0) {
+                    player.sendMessage(ChatColor.RED + "WorldEdit selection width, height and length must all be odd.");
+                    return;
+                }
+            } catch (IncompleteRegionException e) {
+                player.sendMessage(ChatColor.RED + "Please make a complete WorldEdit selection in your current world first.");
+                return;
+            }
+        }
+    }
+
+
+
+
+
+    @BukkitCommand(name = "/remove-trees", permission = "-worldedit.region.deltrees")
+    public static final class DeleteTreeCommand extends ModuleCommand<WorldEditCommands> {
+        private final Set<String> materials = new HashSet<>();
+
+        @Override
+        public void init() {
+            super.init();
+            for (var material : Material.values()) {
+                var key = material.getKey().toString();
+
+                if (key.endsWith("_log") && key.endsWith("_leaves")) {
+                    this.materials.add(key);
+                }
+            }
+        }
+
+        @Override
+        public void execute(CommandExecution context) {
+            var player = context.requireSenderAsPlayer();
+
+            Bukkit.dispatchCommand(player, "/replace ##c:natural_logs 0");
+            Bukkit.dispatchCommand(player, "/replace ##minecraft:leaves 0");
+
+            for (var mat : this.materials) {
+                Bukkit.dispatchCommand(player, "/replace " + mat + " 0");
+            }
         }
     }
 

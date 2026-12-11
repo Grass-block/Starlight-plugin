@@ -5,9 +5,9 @@ import me.gb2022.gluon.service.ServiceHolder;
 import me.gb2022.gluon.service.ServiceInject;
 import org.apache.logging.log4j.Logger;
 import org.atcgroup.starlight.bundle.ai.request.AIChatRequestHandler;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.config.Configurations;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.config.Configurations;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 
 import java.util.HashMap;
 import java.util.Map;

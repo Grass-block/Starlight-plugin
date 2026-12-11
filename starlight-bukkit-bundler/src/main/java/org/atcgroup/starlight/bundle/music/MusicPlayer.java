@@ -37,7 +37,7 @@ import org.atcgroup.starlight.bundle.music.resolve.MusicData;
 import org.atcgroup.starlight.bundle.music.resolve.MusicResolveRequest;
 import org.atcgroup.starlight.bundle.music.session.LegacyMusicSession;
 import org.atcgroup.starlight.bundle.music.session.MusicSession;
-import org.atcraftmc.starlight.shared.RemoteMessageService;
+import org.starfishlab.starlight.core.RemoteMessageService;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

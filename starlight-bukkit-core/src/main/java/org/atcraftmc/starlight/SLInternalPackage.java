@@ -10,10 +10,10 @@ import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
 import org.atcraftmc.starlight.core.ui.UIManager;
 import org.atcraftmc.starlight.core.view.PlayerUIService;
 import org.atcraftmc.starlight.data.record.RecordService;
-import org.atcraftmc.starlight.framework.PluginPackageAttachment;
+import org.starfishlab.starlight.framework.PluginPackageAttachment;
 import org.atcraftmc.starlight.internal.*;
-import org.atcraftmc.starlight.shared.JDBCService;
-import org.atcraftmc.starlight.shared.RemoteMessageService;
+import org.starfishlab.starlight.core.JDBCService;
+import org.starfishlab.starlight.core.RemoteMessageService;
 
 public interface SLInternalPackage {
     static void modules(ContentBuilder b) {

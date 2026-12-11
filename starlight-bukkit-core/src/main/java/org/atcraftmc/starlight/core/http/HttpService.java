@@ -18,8 +18,8 @@ import me.gb2022.gluon.service.ApplicationService;
 import me.gb2022.gluon.service.Service;
 import me.gb2022.gluon.service.ServiceInject;
 import org.apache.logging.log4j.Logger;
-import org.atcraftmc.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.config.Configurations;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.config.Configurations;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;

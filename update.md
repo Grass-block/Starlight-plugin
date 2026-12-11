@@ -1,5 +1,16 @@
 # Agent updates
 
+## 2026-12-11
+
+- Completed `BukkitCommandManager` against Cloud 2.1.0 with `ActorHandle` registration, Bukkit root/alias reuse, plugin ownership, namespace fallback, identity-based removal and root-deletion capability. Added canonical execution dispatch, synchronous Cloud suggestions preserving trailing argument whitespace, empty-permission handling and Cloud's default exception messages/logging. Verified isolated compilation and registration, aliases, namespace dispatch, completion, permission denial, command collisions, deletion and re-registration using local Cloud/Paper APIs with a temporary actor-wrapper substitute; no Gradle dependencies were changed and no server or release build was run.
+
+- Registered `persist-mirror` and added its command handler, requiring a player, a `requireEnum` mode (`x-axis`, `z-axis`, or `quad`), and a complete WorldEdit selection in the player's current world. The handler reports an error and returns if any selection dimension is even; mode tab completion is included.
+
+## 2026-12-09
+
+- Moved `Elevator` and its nested `ElevatorBlock` into `customization`, registered the module under `starlight-customization:elevator`, and moved all six elevator language entries into new customization language templates. Added the customization configuration template (no current elevator settings), retained the persistent block ID, and documented the namespace migration.
+- Added the `customization` Java package in `starlight-bukkit-bundler` and the `CustomItemModelService` skeleton, with Gluon service metadata, its implementation type, Bukkit service export, and an injected `ServiceHolder` exposed through `instance()`.
+
 ## 2026-12-05
 
 - Implemented `BindingEventManager` resolver registration by event type, with a warning and replacement when a resolver is registered for an already mapped type.

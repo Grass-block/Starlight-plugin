@@ -14,7 +14,7 @@ import org.atcraftmc.starlight.api.event.ForwardedChatEvent;
 import org.atcraftmc.starlight.core.ComponentSerializer;
 import org.atcraftmc.starlight.core.TextExaminer;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.atcraftmc.starlight.internal.chat.LazyChatRenderer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;

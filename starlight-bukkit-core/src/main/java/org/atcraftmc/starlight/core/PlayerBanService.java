@@ -14,7 +14,7 @@ import org.atcraftmc.starlight.api.event.KickMessageFetchEvent;
 import org.atcraftmc.starlight.api.event.PlayerExtraBanCheckEvent;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
 import org.atcraftmc.starlight.core.platform.Players;
-import org.atcraftmc.starlight.framework.BukkitService;
+import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.BanList;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;

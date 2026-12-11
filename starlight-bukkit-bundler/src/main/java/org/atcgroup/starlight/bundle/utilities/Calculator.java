@@ -6,8 +6,8 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.LanguageItem;
-import me.gb2022.starlight.api.PluginMessages;
-import me.gb2022.starlight.api.PluginStorage;
+import org.starfishlab.starlight.api.PluginMessages;
+import org.starfishlab.starlight.api.PluginStorage;
 import org.atcraftmc.starlight.framework.module.SLCommandModule;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 
