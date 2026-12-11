@@ -1,3 +1,8 @@
+## 27.0.0-snapshot-2
+
+- Core APIs relocated.
+- Adding cloud API.
+
 ## 27.0.0-snapshot-1
 
 ### New features:
