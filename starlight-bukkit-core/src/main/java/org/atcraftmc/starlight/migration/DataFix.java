@@ -2,7 +2,7 @@ package org.atcraftmc.starlight.migration;
 
 import com.google.common.io.Files;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.FilePath;
 
 import java.io.File;
@@ -11,7 +11,7 @@ import java.util.Objects;
 
 @SuppressWarnings("DuplicatedCode")
 public interface DataFix {
-    Logger LOGGER = SLPluginEnvironment.createLogger("DataFix");
+    Logger LOGGER = StarlightCore.createLogger("DataFix");
 
     static void moveFolder(String origin, String dest) {
         try {

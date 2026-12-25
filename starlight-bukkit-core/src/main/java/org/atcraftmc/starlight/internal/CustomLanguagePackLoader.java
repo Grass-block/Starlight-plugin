@@ -6,7 +6,7 @@ import me.gb2022.gluon.module.ApplicationModule;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.PluginConcept;
 import org.atcraftmc.qlib.language.LanguagePack;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.StarlightBukkitCore;
 import org.starfishlab.starlight.data.assets.AssetGroup;

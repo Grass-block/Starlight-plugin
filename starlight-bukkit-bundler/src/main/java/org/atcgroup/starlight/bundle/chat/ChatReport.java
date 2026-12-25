@@ -10,7 +10,7 @@ import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.language.Language;
 import org.atcraftmc.qlib.language.LanguageItem;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.starfishlab.starlight.api.PluginMessages;
 import org.starfishlab.starlight.api.PluginStorage;
 import org.atcraftmc.starlight.api.event.ForwardedChatEvent;
@@ -99,9 +99,9 @@ public final class ChatReport extends BukkitAbstractModule {
                 return;
             }
 
+            RecordService.record(RECORD.render(args[0], sender.getName(), rec[0], rec[1], rec[2]));
             handle.records.remove(args[0]);
             handle.language().item("success").send(QLib.audience(sender), rec[1], rec[3]);
-            RecordService.record(RECORD.render(args[0], sender.getName(), rec[1], rec[0], rec[2]));
 
             BukkitUtil.callEvent(new ChatReportedEvent(rec[1], rec[2], rec[3], args[0]), (e) -> {
                 if (e.getOutcome() == null) {

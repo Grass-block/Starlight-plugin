@@ -2,13 +2,14 @@ package org.starfishlab.starlight.config;
 
 import org.apache.logging.log4j.Logger;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.io.*;
 import java.util.Objects;
 import java.util.jar.JarFile;
 
 public interface FilePath {
-    Logger LOGGER = SLPluginEnvironment.createLogger("FileManager");
+    Logger LOGGER = StarlightCore.createLogger("FileManager");
 
     static File tryReleaseAndGetFile(String src, String dest) {
         File f = new File(dest);

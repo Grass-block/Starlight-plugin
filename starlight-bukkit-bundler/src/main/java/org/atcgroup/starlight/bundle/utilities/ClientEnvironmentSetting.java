@@ -148,7 +148,14 @@ public final class ClientEnvironmentSetting extends BukkitAbstractModule {
             var packet = ProtocolLibrary.getProtocolManager().createPacket(PacketType.Play.Server.UPDATE_TIME);
 
             packet.getLongs().write(0, player.getWorld().getFullTime());
-            packet.getLongs().write(1, time == -1 ? player.getWorld().getTime() : (relative ? time : -time));
+
+            if (packet.getBooleans().size() > 0) {
+                //new packet format: has a tick_world options
+                packet.getLongs().write(1, time == -1 ? player.getWorld().getTime():time);
+                packet.getBooleans().write(0, relative);
+            } else {
+                packet.getLongs().write(1, time == -1 ? player.getWorld().getTime() : (relative ? time : -time));
+            }
 
             try {
                 if (time == -1) {
@@ -182,8 +189,15 @@ public final class ClientEnvironmentSetting extends BukkitAbstractModule {
             var fullTime = packet.getLongs().read(0);
             var frozenTime = this.fixedPlayerTimes.get(event.getPlayer().getUniqueId());
 
-            packet.getLongs().write(0, fullTime);          // fullTime 无所谓
-            packet.getLongs().write(1, -frozenTime);       // 关键：负数
+            packet.getLongs().write(0, fullTime);
+            if (packet.getBooleans().size() > 0) {
+                //new packet format: has a tick_world options
+                packet.getLongs().write(1, frozenTime);
+                packet.getBooleans().write(0, true);
+            } else {
+                //old packet format: use negative to let client fixup time.
+                packet.getLongs().write(1, -frozenTime);
+            }
         }
 
         @Override

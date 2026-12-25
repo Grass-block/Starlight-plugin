@@ -2,11 +2,11 @@ package org.atcraftmc.starlight.core.placeholder;
 
 import me.clip.placeholderapi.PlaceholderAPI;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.bukkit.entity.Player;
+import org.starfishlab.starlight.StarlightCore;
 
 public interface PAPIWrapper {
-    Logger LOGGER = SLPluginEnvironment.createLogger("PAPI-TextService");
+    Logger LOGGER = StarlightCore.createLogger("PAPI-TextService");
 
     static PAPIWrapper getInstance() {
         try {

@@ -10,6 +10,7 @@ import org.atcraftmc.qlib.config.Queries;
 import org.atcraftmc.qlib.config.YamlUtil;
 import org.atcraftmc.starlight.api.event.CoreEvent;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.bundle.BundledPackageProvider;
 import org.starfishlab.starlight.config.PathManager;
 import org.atcraftmc.starlight.core.LocaleService;
@@ -38,16 +39,9 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * <h3>This SHIT could work... Wait WTF how does it worked???</h3>
- * ——GrassBlock2022, Main developer<br><br>
- *
- * <h3>这坨大的可算跑起来了... 等会我草**它怎么跑起来的???</h3>
- * ——GrassBlock2022, 开发者
- */
 public final class Starlight extends BukkitPluginConcept implements SLPluginHandle {
     public static final String BUNDLE_LOADER = "org.atcgroup.starlight.bundle.StarlightBukkitBundler";
-    public static final Logger LOGGER = org.starfishlab.starlight.SLPluginEnvironment.createLogger("Core");
+    public static final Logger LOGGER = StarlightCore.createLogger("Core");
     private final ProductMetadata metadata = ProductMetadata.createFromResource(this);
     private final BundledPackageProvider bundledPackageProvider = new BundledPackageProvider(() -> Class.forName(BUNDLE_LOADER));
     private LibraryManager libraryManager;
@@ -59,7 +53,7 @@ public final class Starlight extends BukkitPluginConcept implements SLPluginHand
     private StarlightBukkitCore core;
 
     public Starlight() {
-        org.starfishlab.starlight.SLPluginEnvironment.init(this, "starlight-core", new PathManager("starlight"));
+        org.starfishlab.starlight.SLPluginEnvironment.init(this, new PathManager("starlight"));
     }
 
     public static void prepareReload() {

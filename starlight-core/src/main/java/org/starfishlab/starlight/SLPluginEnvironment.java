@@ -2,16 +2,12 @@ package org.starfishlab.starlight;
 
 import me.gb2022.gluon.ModularApplicationContext;
 import org.starfishlab.starlight.mpl.MPLManager;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.starfishlab.starlight.config.PathManager;
 import org.starfishlab.starlight.framework.PluginApplication;
 import org.starfishlab.starlight.framework.SLPluginHandle;
-import org.starfishlab.starlight.util.ForwardingLogger;
 import org.starfishlab.starlight.util.dependency.LibraryManager;
 
 public final class SLPluginEnvironment {
-    public static final Logger ROOT_LOGGER = LogManager.getLogger("Starlight");
     public static MPLManager MPL_MANAGER = new MPLManager();
 
     private static PluginApplication application;
@@ -19,14 +15,12 @@ public final class SLPluginEnvironment {
     private static PathManager pathManager;
     private static ModularApplicationContext context;
     private static String pluginId;
-    private static String corePackageName;
 
     private static boolean debug = false;
 
-    public static void init(ModularApplicationContext c, PluginApplication p, String cpn, PathManager fm) {
+    public static void init(ModularApplicationContext c, PluginApplication p, PathManager fm) {
         application = p;
         pluginId = p.id();
-        corePackageName = cpn;
         pathManager = fm;
         context = c;
     }
@@ -43,10 +37,6 @@ public final class SLPluginEnvironment {
         return returnSafely(pluginId);
     }
 
-    public static String getCorePackageName() {
-        return returnSafely(corePackageName);
-    }
-
     public static PluginApplication getApplication() {
         return returnSafely(application);
     }
@@ -59,6 +49,9 @@ public final class SLPluginEnvironment {
         return context;
     }
 
+
+
+    //runtime handle
     public static PathManager getPathManager() {
         return returnSafely(pathManager);
     }
@@ -66,6 +59,9 @@ public final class SLPluginEnvironment {
     public static LibraryManager getLibraryManager() {
         return plugin.getLibraryManager();
     }
+
+
+
 
     public static boolean isDebug() {
         return debug;
@@ -75,19 +71,14 @@ public final class SLPluginEnvironment {
         debug = d;
     }
 
-    public static Logger createLogger(String id) {
-        return ForwardingLogger.prefixed(ROOT_LOGGER, id);
-    }
-
     public static void init(ModularApplicationContext context, PluginApplication application) {
         SLPluginEnvironment.context = context;
         SLPluginEnvironment.application = application;
         pluginId = application.id();
     }
 
-    public static void init(SLPluginHandle plugin, String corePackageName, PathManager pathManager) {
+    public static void init(SLPluginHandle plugin, PathManager pathManager) {
         SLPluginEnvironment.plugin = plugin;
-        SLPluginEnvironment.corePackageName = corePackageName;
         SLPluginEnvironment.pathManager = pathManager;
     }
 }

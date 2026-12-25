@@ -85,6 +85,7 @@ public interface BaseBundler {
         var p = b.getAttachment(PluginPackageAttachment.class);
 
         b.module(BlockUpdateLocker.class);
+        b.module(BetterBlockPlacement.class);
         b.module(Calculator.class);
         b.module(CameraMovement.class);
         b.module(DynamicViewDistance.class);

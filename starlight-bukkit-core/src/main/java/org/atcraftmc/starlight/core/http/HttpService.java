@@ -18,7 +18,7 @@ import me.gb2022.gluon.service.ApplicationService;
 import me.gb2022.gluon.service.Service;
 import me.gb2022.gluon.service.ServiceInject;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.Configurations;
 
 import java.nio.charset.StandardCharsets;
@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @ApplicationService(id = "http-server")
 public interface HttpService extends Service {
-    Logger LOGGER = SLPluginEnvironment.createLogger("HttpService");
+    Logger LOGGER = StarlightCore.createLogger("HttpService");
 
     ObjectContainer<HttpService> INSTANCE = new ObjectContainer<>();
 

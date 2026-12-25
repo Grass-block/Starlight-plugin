@@ -13,8 +13,8 @@ import me.gb2022.apm.remote.event.message.RemoteMessageEvent;
 import me.gb2022.gluon.service.*;
 import me.gb2022.simpnet.util.BufferUtil;
 import org.apache.logging.log4j.Logger;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.api.APMChannels;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.starfishlab.starlight.core.IRemoteMessageService;
 import org.starfishlab.starlight.core.RemoteMessageService;
 import org.atcraftmc.starlight.velocity.StarlightVelocity;
@@ -28,7 +28,7 @@ import java.util.*;
 
 @ApplicationService(id = "proxy-player-track", impl = ProxyPlayerDiscoveryService.ServiceImpl.class, layer = ServiceLayer.USER)
 public interface ProxyPlayerDiscoveryService extends Service {
-    Logger LOGGER = SLPluginEnvironment.createLogger("ProxyDiscoveryService");
+    Logger LOGGER = StarlightCore.createLogger("ProxyDiscoveryService");
 
     @ServiceInject
     ServiceHolder<ProxyPlayerDiscoveryService> INSTANCE = new ServiceHolder<>();

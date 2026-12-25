@@ -12,7 +12,7 @@ import net.kyori.adventure.text.serializer.json.JSONComponentSerializer;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.QLib;
 import org.atcraftmc.qlib.texts.TextBuilder;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.ConfigDataModel;
 import org.starfishlab.starlight.config.Configurations;
 import org.atcraftmc.starlight.velocity.core.ProxyPlayerDiscoveryService;
@@ -29,7 +29,7 @@ import java.util.concurrent.ExecutionException;
 @ApplicationModule(id = "proxy-motd", description = "Customizes the proxy server list MOTD display")
 @AutoRegister(Registrations.SERVER_EVENT)
 public final class ProxyMotd extends VelocityAbstractModule {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("CustomMotd");
+    public static final Logger LOGGER = StarlightCore.createLogger("CustomMotd");
 
     private ConfigurationSection setting;
     private Favicon favicon;

@@ -9,7 +9,7 @@ language:
     version-log-viewer: '[Core] Update Log Viewer'
     player-view-customization: '[Core] Player View Customization %player_allow_flight%'
   custom-block:
-    give: '{global#success}Successfully obtained {#var} *1'
+    give: '{global#success}Successfully obtained {#var} *{#var}'
     give-failed: '{global#error}Custom block named {#var} does not exist.'
   global-vars:
     sys-info: "{#aqua}System{#dark_aqua} > {#gray}"

@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 public interface CustomMeta {
     Pattern CUSTOM_ITEM_META_LORE = Pattern.compile(ChatColor.DARK_GRAY + "[a-z]+::[a-z]+");
 
+    String BIND_NAMESPACE = "starlight-core";
+
     String ID_PROPERTY_NAME = "block_usage";
 
     //PDC
@@ -52,12 +54,12 @@ public interface CustomMeta {
     }
 
     static void setPDCProperty(PersistentDataHolder holder, String id, String data) {
-        NamespacedKey key = new NamespacedKey("starlight-core", id);
+        NamespacedKey key = new NamespacedKey(BIND_NAMESPACE, id);
         holder.getPersistentDataContainer().set(key, PersistentDataType.STRING, data);
     }
 
     static String getPDCProperty(PersistentDataHolder holder, String id) {
-        NamespacedKey key = new NamespacedKey("starlight-core", id);
+        NamespacedKey key = new NamespacedKey(BIND_NAMESPACE, id);
         try {
             return holder.getPersistentDataContainer().get(key, PersistentDataType.STRING);
         } catch (Exception ignored) {
@@ -66,7 +68,7 @@ public interface CustomMeta {
     }
 
     static void removePDCProperty(PersistentDataHolder holder, String id) {
-        NamespacedKey key = new NamespacedKey(Starlight.instance(), id);
+        NamespacedKey key = new NamespacedKey(BIND_NAMESPACE, id);
         holder.getPersistentDataContainer().remove(key);
     }
 

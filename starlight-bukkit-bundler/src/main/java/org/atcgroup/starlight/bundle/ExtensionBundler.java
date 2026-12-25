@@ -16,6 +16,7 @@ import org.atcgroup.starlight.bundle.music.MusicService;
 import org.atcgroup.starlight.bundle.oddities.ChinesePeopleCanFly;
 import org.atcgroup.starlight.bundle.oddities.CustomVehicle;
 import org.atcgroup.starlight.bundle.customization.Elevator;
+import org.atcgroup.starlight.bundle.customization.CustomItemModelService;
 import org.atcgroup.starlight.bundle.tweaks.*;
 import org.atcgroup.starlight.bundle.warp.BackToDeath;
 import org.atcgroup.starlight.bundle.warp.RTP;
@@ -96,6 +97,7 @@ public interface ExtensionBundler {
     static void customization(ContentBuilder b) {
         var p = b.getAttachment(PluginPackageAttachment.class);
 
+        b.service(CustomItemModelService.class);
         b.module(Elevator.class);
 
         p.config("starlight-customization");

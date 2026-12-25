@@ -16,6 +16,7 @@ import org.atcraftmc.qlib.platform.ForwardingPluginPlatform;
 import org.atcraftmc.qlib.platform.PluginPlatform;
 import org.atcraftmc.qlib.velocity.VelocityPlatform;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.PathManager;
 import org.starfishlab.starlight.framework.PluginApplication;
 import org.starfishlab.starlight.framework.PluginServiceManager;
@@ -33,7 +34,7 @@ import java.util.Optional;
 
 @Plugin(id = "starlight-velocity", version = "26.1.0", authors = "GrassBlock2022")
 public final class StarlightVelocity implements PluginApplication, SLPluginHandle {
-    public static final org.apache.logging.log4j.Logger LOGGER = SLPluginEnvironment.createLogger("Starlight-Velocity");
+    public static final org.apache.logging.log4j.Logger LOGGER = StarlightCore.createLogger("Starlight-Velocity");
     public static final ObjectContainer<StarlightVelocity> INSTANCE = new ObjectContainer<>();
 
     private final ModularApplicationContext context = createContext(this);
@@ -110,7 +111,7 @@ public final class StarlightVelocity implements PluginApplication, SLPluginHandl
 
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
-        SLPluginEnvironment.init(this.context, this, "starlight-velocity", new PathManager("starlight-velocity"));
+        SLPluginEnvironment.init(this.context, this, new PathManager("starlight-velocity"));
         this.context.registerPackage(this, SLVInternalPackage.class);
         Runtime.getRuntime().addShutdownHook(new Thread(this::onServerStop));
     }

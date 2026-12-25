@@ -9,7 +9,7 @@ language:
     version-log-viewer: '[コア]更新ログビューアー'
     player-view-customization: '[コア]プレイヤーUIカスタマイズ %player_allow_flight%'
   custom-block:
-    give: '{global#success}{#var} を入手しました *1'
+    give: '{global#success}{#var} を入手しました *{#var}'
     give-failed: '{global#error}{#var} という名前のカスタムブロックは存在しません。'
   global-vars:
     sys-info: "{#aqua}システム{#dark_aqua} > {#gray}"

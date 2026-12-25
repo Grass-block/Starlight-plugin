@@ -6,7 +6,7 @@ import me.gb2022.commons.reflect.method.MethodHandleRO0;
 import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.api.event.ForwardedChatEvent;
 import org.atcraftmc.starlight.core.TextExaminer;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;

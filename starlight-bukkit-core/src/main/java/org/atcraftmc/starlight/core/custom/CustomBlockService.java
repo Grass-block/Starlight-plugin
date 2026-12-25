@@ -1,5 +1,6 @@
 package org.atcraftmc.starlight.core.custom;
 
+import me.gb2022.apm.local.PluginMessenger;
 import me.gb2022.gluon.service.ApplicationService;
 import me.gb2022.gluon.service.ServiceHolder;
 import me.gb2022.gluon.service.ServiceInject;
@@ -13,6 +14,7 @@ import org.atcraftmc.starlight.api.event.ClientLocaleChangeEvent;
 import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
 import org.atcraftmc.starlight.framework.service.BukkitService;
+import org.starfishlab.starlight.api.PluginMessages;
 import org.bukkit.Bukkit;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Player;
@@ -26,6 +28,7 @@ import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.persistence.PersistentDataHolder;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @ApplicationService(id = "custom-block", impl = CustomBlockService.class, export = true)
@@ -42,6 +45,7 @@ public final class CustomBlockService implements BukkitService {
     }
 
     public void registerBlock(CustomBlock block) {
+        PluginMessenger.broadcastListed(PluginMessages.CUSTOM_ITEM_REGISTER, List.of(block));
         this.blocks.put(block.getId(), block);
         this.items.put(block.getId(), block);
     }
@@ -52,11 +56,16 @@ public final class CustomBlockService implements BukkitService {
     }
 
     public void registerItem(CustomItem item) {
+        PluginMessenger.broadcastListed(PluginMessages.CUSTOM_ITEM_REGISTER, List.of(item));
         this.items.put(item.getId(), item);
     }
 
     public void unregisterItem(String id) {
         this.items.remove(id);
+    }
+
+    public Map<String, CustomItem> getRegisteredItems() {
+        return Map.copyOf(this.items);
     }
 
     @Override
@@ -250,7 +259,7 @@ public final class CustomBlockService implements BukkitService {
             }
 
             context.requireSenderAsPlayer().getInventory().addItem(block.createItem(amount));
-            lang.item("give").send(QLib.audience(context.getSender()), id);
+            lang.item("give").send(QLib.audience(context.getSender()), id,amount);
         }
     }
 }

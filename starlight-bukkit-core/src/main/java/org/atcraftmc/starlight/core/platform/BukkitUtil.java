@@ -5,7 +5,6 @@ import me.gb2022.commons.reflect.method.MethodHandleRS0;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.bukkit.BukkitEventManager;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.api.event.ItemCreateEvent;
 import org.atcraftmc.starlight.internal.PlatformPatcher;
@@ -20,6 +19,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.util.Vector;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.text.DecimalFormat;
 import java.util.Objects;
@@ -30,7 +30,7 @@ import java.util.function.Consumer;
 
 @SuppressWarnings({"unused", "Convert2MethodRef"})
 public interface BukkitUtil {
-    Logger LOGGER = SLPluginEnvironment.createLogger("BukkitUtil");
+    Logger LOGGER = StarlightCore.createLogger("BukkitUtil");
 
     MethodHandleRS0<double[]> TPS = MethodHandle.select((ctx) -> {
         ctx.attempt(() -> Bukkit.class.getMethod("getTPS"), () -> Bukkit.getTPS());

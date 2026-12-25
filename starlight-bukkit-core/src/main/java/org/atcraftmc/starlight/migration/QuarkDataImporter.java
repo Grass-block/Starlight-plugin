@@ -5,7 +5,7 @@ import me.gb2022.commons.math.SHA;
 import me.gb2022.commons.nbt.NBT;
 import me.gb2022.commons.nbt.NBTTagCompound;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.util.Identifiers;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -18,7 +18,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public interface QuarkDataImporter {
-    Logger LOGGER = SLPluginEnvironment.createLogger("DataImporter");
+    Logger LOGGER = StarlightCore.createLogger("DataImporter");
 
     UUID IMPORT_DATA_IDENTITY = UUID.fromString("33550336-0000-0000-0000-000000000000");
 

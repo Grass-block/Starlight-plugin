@@ -8,7 +8,7 @@ import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.AppModule;
 import me.gb2022.gluon.module.ModuleContainer;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.core.IRemoteMessageService;
 import org.starfishlab.starlight.core.RemoteMessageService;
 
@@ -18,7 +18,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class PluginAutoRegManager extends AutoRegisterManager<Object> {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("AutoRegManager");
+    public static final Logger LOGGER = StarlightCore.createLogger("AutoRegManager");
 
 
     public PluginAutoRegManager() {

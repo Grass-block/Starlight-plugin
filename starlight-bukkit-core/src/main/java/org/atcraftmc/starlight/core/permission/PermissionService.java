@@ -4,19 +4,19 @@ import me.gb2022.gluon.service.ApplicationService;
 import me.gb2022.gluon.service.ServiceInject;
 import me.gb2022.gluon.service.ServiceLayer;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @ApplicationService(id = "permission", impl = PermissionService.Impl.class, layer = ServiceLayer.FOUNDATION)
 public interface PermissionService extends BukkitService {
-    Logger LOGGER = SLPluginEnvironment.createLogger("PermissionService");
+    Logger LOGGER = StarlightCore.createLogger("PermissionService");
     PermissionService INSTANCE = new Impl();
 
     @ServiceInject

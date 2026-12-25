@@ -6,11 +6,11 @@ import org.atcraftmc.qlib.bukkit.QLib;
 import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.command.execute.CommandSuggestion;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.command.CommandProvider;
 import org.atcraftmc.starlight.core.command.ModuleCommand;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.Bukkit;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.io.File;
 import java.io.IOException;
@@ -32,7 +32,7 @@ public final class PluginBackdoorScanner extends BukkitAbstractModule {
     }
 
     public static final class ConsoleLogger implements ScanCallback {
-        Logger LOGGER = SLPluginEnvironment.createLogger("PluginScanner");
+        Logger LOGGER = StarlightCore.createLogger("PluginScanner");
 
         @Override
         public void onFound(ScannerInstance scanner, String name, int line, String owner, String method, String md, MethodPattern target) {

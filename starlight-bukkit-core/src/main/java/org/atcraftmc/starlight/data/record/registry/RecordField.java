@@ -18,4 +18,12 @@ public final class RecordField<I> {
         this.display = display;
         this.renderer = renderer;
     }
+
+    String id() {
+        return this.id;
+    }
+
+    DataRenderer<I> renderer() {
+        return this.renderer;
+    }
 }

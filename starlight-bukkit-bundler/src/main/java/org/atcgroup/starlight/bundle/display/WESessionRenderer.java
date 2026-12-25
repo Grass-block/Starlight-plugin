@@ -135,8 +135,8 @@ public final class WESessionRenderer extends BukkitAbstractModule implements Fle
 
         static RenderMode of(String id) {
             return switch (id) {
-                case "update" -> RenderMode.UPDATE;
-                case "persistent" -> RenderMode.PERSISTENT;
+                case "update", "UPDATE" -> RenderMode.UPDATE;
+                case "persistent", "PERSISTENT" -> RenderMode.PERSISTENT;
                 default -> RenderMode.NEVER;
             };
         }

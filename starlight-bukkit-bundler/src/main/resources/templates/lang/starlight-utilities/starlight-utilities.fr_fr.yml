@@ -15,6 +15,13 @@ language:
     menu-item: Déclencheur d'objet de menu
     client-environment-setting: Paramètres d'environnement du client
     modern-minecart-sync: Compatibilité de déplacement des wagonnets modernes
+    better-block-placing: Placement amélioré des blocs
+  better-block-placing:
+    reverse-face-enabled: "{global#sys-info}Le placement des blocs en sens inverse en s’accroupissant est activé."
+    reverse-face-disabled: "{global#sys-info}Le placement des blocs en sens inverse en s’accroupissant est désactivé."
+    phantom-enabled: "{global#sys-info}Le placement des blocs en l’air est activé."
+    phantom-disabled: "{global#sys-info}Le placement des blocs en l’air est désactivé."
+    --tip: "{#gray}Utilisez {#gold}/block-place reverse-face{#gray} pour basculer le placement en sens inverse en vous accroupissant, ou {#gold}/block-place phantom{#gray} pour basculer le placement en l’air."
   particle-font:
     done: '{global#sys-info}Rendu terminé ({#var}, {#var} particules).'
     no-fonts: '{global#error}Aucune police trouvée. Veuillez placer des polices ttf ou otf dans {#white}/assets/font{#gray}.'

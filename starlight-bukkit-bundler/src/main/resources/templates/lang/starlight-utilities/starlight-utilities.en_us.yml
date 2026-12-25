@@ -15,6 +15,13 @@ language:
     menu-item: Menu Item Trigger
     client-environment-setting: Client Environment Settings
     modern-minecart-sync: Modern Minecart Movement Compatibility
+    better-block-placing: Better Block Placement
+  better-block-placing:
+    reverse-face-enabled: "{global#sys-info}Reverse block facing while sneaking is enabled."
+    reverse-face-disabled: "{global#sys-info}Reverse block facing while sneaking is disabled."
+    phantom-enabled: "{global#sys-info}Midair block placement is enabled."
+    phantom-disabled: "{global#sys-info}Midair block placement is disabled."
+    --tip: "{#gray}Use {#gold}/block-place reverse-face{#gray} to toggle reversed placement while sneaking, or {#gold}/block-place phantom{#gray} to toggle midair placement."
   particle-font:
     done: '{global#sys-info}Rendering complete ({#var}, {#var} particles).'
     no-fonts: '{global#error}No fonts found. Please place ttf or otf fonts in {#white}/assets/font{#gray}.'

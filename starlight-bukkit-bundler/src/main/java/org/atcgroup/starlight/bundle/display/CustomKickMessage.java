@@ -7,7 +7,7 @@ import me.gb2022.gluon.module.ApplicationModule;
 import org.atcraftmc.qlib.language.Language;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.MinecraftLocale;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.api.event.BanMessageFetchEvent;
 import org.atcraftmc.starlight.api.event.KickMessageFetchEvent;
 import org.atcraftmc.starlight.core.LocaleService;

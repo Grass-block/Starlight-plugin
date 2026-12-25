@@ -15,6 +15,13 @@ language:
     menu-item: 菜单物品触发器
     client-environment-setting: 客户端环境设置
     modern-minecart-sync: 新版矿车移动兼容
+    better-block-placing: 增强方块放置
+  better-block-placing:
+    reverse-face-enabled: "{global#sys-info}已开启潜行时反向放置方块。"
+    reverse-face-disabled: "{global#sys-info}已关闭潜行时反向放置方块。"
+    phantom-enabled: "{global#sys-info}已开启空中放置方块。"
+    phantom-disabled: "{global#sys-info}已关闭空中放置方块。"
+    --tip: "{#gray}使用{#gold}/block-place reverse-face{#gray}切换潜行反向放置，使用{#gold}/block-place phantom{#gray}切换空中放置。"
   particle-font:
     done: '{global#sys-info}渲染完成({#var}, {#var} 个粒子)。'
     no-fonts: '{global#error}无字体，请在{#white}/assets/font{#gray}放入ttf或otf字体。'

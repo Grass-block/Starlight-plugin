@@ -1,7 +1,26 @@
 ## 27.0.0-snapshot-2
 
+### New features
+
+- Better-Block-Placement: adds `/block-place reverse-face` for reversing block orientation while sneaking 
+- Better-Block-Placement: and `/block-place phantom` for placing blocks in midair.
+
+### Bug fixes
+
+- Stair-seat now allows any non-solid block on its top.
+- Client-Environment: Fixed client fix-time reverse on 1.21.8+.
+- _PDC-API: Fixed PDC property bind error(may have to re-bind them)
+- Item-Command: Fixed unbind error.
+- Custom-Item: Fixed amount display error on giving block.
+- WESelectionRenderer: Fixed saved `update` and `persistent` modes being read as off.
+
+### API Changes
+
 - Core APIs relocated.
 - Adding cloud API.
+- Updated q-lib to latest.
+
+---
 
 ## 27.0.0-snapshot-1
 

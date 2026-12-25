@@ -1,7 +1,7 @@
 package org.starfishlab.starlight.bundle;
 
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.util.EarlyLoadingManager;
 
 import java.lang.reflect.InvocationTargetException;
@@ -9,7 +9,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class BundledPackageProvider {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("BundleLoader");
+    public static final Logger LOGGER = StarlightCore.createLogger("BundleLoader");
     private final Class<?> handle;
     private final Set<BundledPluginContainer> containers = new HashSet<>();
 

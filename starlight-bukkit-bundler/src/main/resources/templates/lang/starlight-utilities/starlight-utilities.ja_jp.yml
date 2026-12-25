@@ -15,6 +15,13 @@ language:
     menu-item: メニューアイテムトリガー
     client-environment-setting: クライアント環境設定
     modern-minecart-sync: 新方式トロッコ移動互換
+    better-block-placing: ブロック設置の拡張
+  better-block-placing:
+    reverse-face-enabled: "{global#sys-info}スニーク時の逆向き設置を有効にしました。"
+    reverse-face-disabled: "{global#sys-info}スニーク時の逆向き設置を無効にしました。"
+    phantom-enabled: "{global#sys-info}空中へのブロック設置を有効にしました。"
+    phantom-disabled: "{global#sys-info}空中へのブロック設置を無効にしました。"
+    --tip: "{#gray}{#gold}/block-place reverse-face{#gray} でスニーク時の逆向き設置、{#gold}/block-place phantom{#gray} で空中設置を切り替えられます。"
   particle-font:
     done: '{global#sys-info}レンダリング完了({#var}, {#var} パーティクル)。'
     no-fonts: '{global#error}フォントがありません。{#white}/assets/font{#gray}にTTFまたはOTFフォントを配置してください。'

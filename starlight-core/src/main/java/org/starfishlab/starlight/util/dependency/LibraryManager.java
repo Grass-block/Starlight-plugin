@@ -5,6 +5,7 @@ import me.gb2022.commons.http.HttpMethod;
 import me.gb2022.commons.http.HttpRequest;
 import org.apache.logging.log4j.Logger;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.framework.SLPluginHandle;
 import org.jetbrains.annotations.NotNull;
 import org.w3c.dom.Document;
@@ -25,7 +26,7 @@ import java.util.*;
 import java.util.jar.JarFile;
 
 public final class LibraryManager {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("LibraryManager");
+    public static final Logger LOGGER = StarlightCore.createLogger("LibraryManager");
 
     private final String repositoryURL;
     private final String workingDirectory;
@@ -265,7 +266,6 @@ public final class LibraryManager {
 
         return true;
     }
-
 
     public void injectLibraries(Object context) {
         var cl = (URLClassLoader) context.getClass().getClassLoader();

@@ -9,7 +9,7 @@ language:
     version-log-viewer: '[Core] Visualiseur de Journal de Mise à Jour'
     player-view-customization: '[Core] Personnalisation de l''Interface Joueur %player_allow_flight%'
   custom-block:
-    give: '{global#success}{#var} obtenu avec succès *1'
+    give: '{global#success}{#var} obtenu avec succès *{#var}'
     give-failed: '{global#error}Le bloc personnalisé nommé {#var} n''existe pas.'
   global-vars:
     sys-info: "{#aqua}Système{#dark_aqua} > {#gray}"

@@ -5,7 +5,7 @@ import me.gb2022.gluon.service.ServiceHolder;
 import me.gb2022.gluon.service.ServiceInject;
 import org.apache.logging.log4j.Logger;
 import org.atcgroup.starlight.bundle.ai.request.AIChatRequestHandler;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.Configurations;
 import org.atcraftmc.starlight.framework.service.BukkitService;
 
@@ -15,7 +15,7 @@ import java.util.Objects;
 
 @ApplicationService(id = "ai-chat", impl = AIChatService.Impl.class)
 public interface AIChatService extends BukkitService {
-    Logger LOGGER = SLPluginEnvironment.createLogger("AI-Chat");
+    Logger LOGGER = StarlightCore.createLogger("AI-Chat");
     @ServiceInject
     ServiceHolder<AIChatService> INSTANCE = new ServiceHolder<>();
 

@@ -8,7 +8,7 @@ import org.apache.ibatis.mapping.Environment;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.transaction.jdbc.JdbcTransactionFactory;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.core.JDBCService;
 
 import javax.sql.DataSource;
@@ -24,7 +24,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public abstract class JDBCDatabase extends WrappedDataSource {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("JDBC-DataSource");
+    public static final Logger LOGGER = StarlightCore.createLogger("JDBC-DataSource");
 
     protected final JDBCService context;
     protected JDBCDrivers.JDBCDriver driver = null;

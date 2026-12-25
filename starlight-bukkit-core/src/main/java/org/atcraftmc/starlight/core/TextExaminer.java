@@ -32,6 +32,7 @@ public interface TextExaminer {
             return Component.text(string);
         }
 
+        //here
         if (!random) {
             return StarlightBukkitCore.lang().item(id[0], id[1], id[2]).message(loc, param).renderComponent(player);
         }

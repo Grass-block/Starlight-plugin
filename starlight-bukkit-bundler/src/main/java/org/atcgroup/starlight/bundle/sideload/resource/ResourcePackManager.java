@@ -3,6 +3,7 @@ package org.atcgroup.starlight.bundle.sideload.resource;
 import me.gb2022.commons.file.FilePath;
 import org.apache.logging.log4j.Logger;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -15,7 +16,7 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 public final class ResourcePackManager {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("ResourcePackManager");
+    public static final Logger LOGGER = StarlightCore.createLogger("ResourcePackManager");
     public static final String INDEX_FILE_NAME = "_index.dat";
     public static final String COMPILED_FILE_NAME = "_compiled.zip";
     public static final String COMPILED_MCMETA = """

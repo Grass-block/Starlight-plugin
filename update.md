@@ -1,5 +1,15 @@
 # Agent updates
 
+- Added CSV export for a record type under the plugin's exports directory and batched LevelDB purging before an exclusive timestamp for one type or all types. Exports use the persisted header, and purging preserves header keys.
+
+- Implemented local LevelDB persistence in the active record service. Headers are keyed by entry type and reject incompatible registrations. Record values use ordered JSON arrays of encoded fields, with collision-safe timestamp keys. Connected the existing typed record producers and corrected the chat report field order.
+
+- Fixed WorldEdit selection rendering by accepting the saved uppercase `UPDATE` and `PERSISTENT` values alongside the lowercase command arguments. Recorded the fix in the 27.0.0-snapshot-2 changelog.
+
+- Registered Better Block Placement in the utilities package and added `/block-place reverse-face` and `/block-place phantom` for persistent per-player toggles, tab completion, localized feedback, and a usage tip in all six utility locales. Applied supported reversed facings to the placed block and recorded the changes in the 27.0.0-snapshot-2 changelog.
+
+- Implemented custom item model variants with per-material persistent registries, internal APM notifications, automatic CustomModelData application, legacy overrides and 1.21.4+ range dispatch. The generator merges supplied original model files and retries incomplete exports. Verified Java 17 compilation, registry persistence and isolation, corrupt-state rejection, APM registration, and both disk exports using existing dependencies.
+
 ## 2026-12-11
 
 - Completed `BukkitCommandManager` against Cloud 2.1.0 with `ActorHandle` registration, Bukkit root/alias reuse, plugin ownership, namespace fallback, identity-based removal and root-deletion capability. Added canonical execution dispatch, synchronous Cloud suggestions preserving trailing argument whitespace, empty-permission handling and Cloud's default exception messages/logging. Verified isolated compilation and registration, aliases, namespace dispatch, completion, permission denial, command collisions, deletion and re-registration using local Cloud/Paper APIs with a temporary actor-wrapper substitute; no Gradle dependencies were changed and no server or release build was run.

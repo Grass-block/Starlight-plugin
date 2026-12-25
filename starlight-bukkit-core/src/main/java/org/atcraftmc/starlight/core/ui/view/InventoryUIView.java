@@ -2,7 +2,6 @@ package org.atcraftmc.starlight.core.ui.view;
 
 import net.kyori.adventure.text.Component;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.ComponentSerializer;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
 import org.atcraftmc.starlight.core.ui.element.ElementCallback;
@@ -14,6 +13,7 @@ import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 public final class InventoryUIView implements Listener {
     public static final InventoryUIView DUMMY = new InventoryUIView(54, null, Component.text("_dummy"));
 
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("QuarkCore/UIView");
+    public static final Logger LOGGER = StarlightCore.createLogger("QuarkCore/UIView");
     private final Map<String, Object> customData = new HashMap<>();
     private final Player viewer;
     private final Inventory inventory;

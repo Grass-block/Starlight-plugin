@@ -3,7 +3,7 @@ package org.atcgroup.starlight.bundle.tweaks;
 import me.gb2022.commons.reflect.AutoRegister;
 import me.gb2022.gluon.Registrations;
 import me.gb2022.gluon.module.ApplicationModule;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.core.platform.BukkitDataAccess;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
 import org.bukkit.Location;

@@ -10,8 +10,8 @@ import org.apache.logging.log4j.Logger;
 import org.atcgroup.starlight.bundle.mission.reward.Reward;
 import org.atcgroup.starlight.bundle.mission.reward.RewardInstance;
 import org.atcgroup.starlight.bundle.mission.reward.RewardProviderRegistry;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.bukkit.Bukkit;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.sql.*;
 import java.time.ZonedDateTime;
@@ -19,7 +19,7 @@ import java.util.*;
 
 @ApplicationService(id = "reward", export = true, impl = RewardService.RewardServiceImpl.class)
 public interface RewardService extends Service {
-    Logger LOGGER = SLPluginEnvironment.createLogger("RewardService");
+    Logger LOGGER = StarlightCore.createLogger("RewardService");
 
     @ServiceInject
     ServiceHolder<RewardService> INSTANCE = new ServiceHolder<>();

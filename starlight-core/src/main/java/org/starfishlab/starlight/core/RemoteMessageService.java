@@ -8,7 +8,7 @@ import me.gb2022.apm.remote.event.MessengerEventChannel;
 import me.gb2022.apm.remote.event.channel.MessageChannel;
 import me.gb2022.gluon.service.*;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.Configurations;
 
 import java.net.InetSocketAddress;
@@ -19,7 +19,7 @@ import java.util.function.Consumer;
 
 @ApplicationService(id = "remote-message-service", export = true, impl = RemoteMessageService.class, layer = ServiceLayer.FRAMEWORK)
 public final class RemoteMessageService implements Service, IRemoteMessageService {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("RemoteMessageService");
+    public static final Logger LOGGER = StarlightCore.createLogger("RemoteMessageService");
     public static final Runnable EMPTY_ACTION = () -> {
     };
 

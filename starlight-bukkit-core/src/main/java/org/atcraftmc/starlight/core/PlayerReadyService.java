@@ -6,12 +6,12 @@ import me.gb2022.gluon.service.ServiceInject;
 import me.gb2022.gluon.service.ServiceLayer;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.api.event.PlayerReadyEvent;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
 import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 public final class PlayerReadyService implements BukkitService {
     @ServiceInject
     public static final ServiceHolder<PlayerReadyService> INSTANCE = new ServiceHolder<>();
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("PlayerReadyService");
+    public static final Logger LOGGER = StarlightCore.createLogger("PlayerReadyService");
 
     private final Set<String> registeredWaits = new HashSet<>();
     private final Map<UUID, LockFuture> locks = new HashMap<>();

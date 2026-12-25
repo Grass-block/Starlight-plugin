@@ -2,11 +2,11 @@ package org.atcraftmc.starlight.framework;
 
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.starlight.ProductInfo;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.platform.PluginUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.InvalidDescriptionException;
 import org.bukkit.plugin.Plugin;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.jar.JarFile;
 
 public interface SLPackageManager {
-    Logger LOGGER = SLPluginEnvironment.createLogger("PackageManager");
+    Logger LOGGER = StarlightCore.createLogger("PackageManager");
     String CORE_PKG_ID = "starlight-core";
 
     static List<String> getSubPacksFromServer() {

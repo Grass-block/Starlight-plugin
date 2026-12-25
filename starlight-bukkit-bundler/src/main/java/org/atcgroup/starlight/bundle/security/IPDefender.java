@@ -20,8 +20,7 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.language.LanguageEntry;
 import org.atcraftmc.qlib.language.MinecraftLocale;
 import org.atcraftmc.starlight.ProductInfo;
-import org.starfishlab.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.api.event.PlayerReadyEvent;
 import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.command.CommandProvider;
@@ -35,6 +34,7 @@ import org.atcraftmc.starlight.data.record.registry.DataRenderer;
 import org.atcraftmc.starlight.data.record.registry.RecordField;
 import org.atcraftmc.starlight.data.record.registry.RecordRegistry;
 import org.atcraftmc.starlight.framework.module.BukkitAbstractModule;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.util.ConfigAccessor;
 import org.atcraftmc.starlight.migration.MessageAccessor;
 import org.starfishlab.starlight.data.jdbc.JDBCData;
@@ -189,7 +189,7 @@ public final class IPDefender extends BukkitAbstractModule implements PluginComm
     }
 
     interface IPService {
-        Logger LOGGER = SLPluginEnvironment.createLogger("IPService");
+        Logger LOGGER = StarlightCore.createLogger("IPService");
 
         String RES_UNKNOWN = "[error]Unknown or LAN address";
         String RES_NET_ERROR = "[error]Network error";

@@ -4,7 +4,7 @@ import me.gb2022.commons.Formating;
 import me.gb2022.commons.TriState;
 import org.atcraftmc.qlib.texts.placeholder.*;
 import org.atcraftmc.starlight.ProductInfo;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.StarlightBukkitCore;
 import org.atcraftmc.starlight.core.LocaleService;

@@ -15,6 +15,13 @@ language:
     menu-item: Триггер предмета меню
     client-environment-setting: Настройки окружения клиента
     modern-minecart-sync: Совместимость движения современных вагонеток
+    better-block-placing: Улучшенная установка блоков
+  better-block-placing:
+    reverse-face-enabled: "{global#sys-info}Установка блоков в обратном направлении при приседании включена."
+    reverse-face-disabled: "{global#sys-info}Установка блоков в обратном направлении при приседании выключена."
+    phantom-enabled: "{global#sys-info}Установка блоков в воздухе включена."
+    phantom-disabled: "{global#sys-info}Установка блоков в воздухе выключена."
+    --tip: "{#gray}Используйте {#gold}/block-place reverse-face{#gray} для переключения обратной установки при приседании или {#gold}/block-place phantom{#gray} для переключения установки в воздухе."
   particle-font:
     done: '{global#sys-info}Отрисовка завершена ({#var}, {#var} частиц).'
     no-fonts: '{global#error}Нет шрифтов. Поместите шрифты ttf или otf в {#white}/assets/font{#gray}.'

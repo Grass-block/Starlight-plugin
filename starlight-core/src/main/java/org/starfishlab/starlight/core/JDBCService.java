@@ -6,7 +6,7 @@ import me.gb2022.commons.jdbc.db.JDBCDatasourceManager;
 import me.gb2022.commons.jdbc.db.JDBCDrivers;
 import me.gb2022.gluon.service.*;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.Configurations;
 import org.starfishlab.starlight.data.jdbc.JDBCData;
 
@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @ApplicationService(id = "jdbc", layer = ServiceLayer.FRAMEWORK, impl = JDBCService.class)
 public final class JDBCService implements Service {
-    public static final Logger LOGGER = SLPluginEnvironment.createLogger("JDBCService");
+    public static final Logger LOGGER = StarlightCore.createLogger("JDBCService");
 
     @ServiceInject
     public static final ServiceHolder<JDBCService> INSTANCE = new ServiceHolder<>();

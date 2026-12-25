@@ -1,6 +1,7 @@
 package org.atcraftmc.starlight;
 
 import me.gb2022.gluon.ModularApplicationContext;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.QLibContext;
 import org.atcraftmc.qlib.bukkit.BukkitPlatform;
@@ -18,26 +19,24 @@ import org.atcraftmc.starlight.core.LocaleService;
 import org.atcraftmc.starlight.core.TextExaminer;
 import org.atcraftmc.starlight.core.command.StarlightCommandManager;
 import org.atcraftmc.starlight.core.placeholder.PlaceHolderService;
-import org.atcraftmc.starlight.framework.service.BukkitServiceManager;
-import org.starfishlab.starlight.SLPluginEnvironment;
-import org.starfishlab.starlight.framework.PluginApplication;
 import org.atcraftmc.starlight.framework.module.BukkitModuleManager;
+import org.atcraftmc.starlight.framework.service.BukkitServiceManager;
 import org.atcraftmc.starlight.mpl.MPLBukkitAPI;
-import org.starfishlab.starlight.util.SLLogProvider;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.framework.PluginApplication;
+import org.starfishlab.starlight.util.SLLogProvider;
 
 public final class StarlightBukkitCore implements PluginApplication {
-    public static final Logger LOGGER = org.starfishlab.starlight.SLPluginEnvironment.createLogger("Core");
+    public static final Logger LOGGER = LogManager.getLogger("Starlight");
     public static StarlightBukkitCore INSTANCE;
     public final LanguageAccess coreLanguage;
     private final Starlight plugin;
     private final QLibContext qLibContext;
     private final CommandManager commandManager;
-
-
 
     private final ModularApplicationContext gluonContext = StarlightBukkitCore.createContext(this);
 

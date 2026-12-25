@@ -1,14 +1,14 @@
 package org.starfishlab.starlight.api;
 
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.function.Consumer;
 
 public interface PluginStorage {
-    Logger LOGGER = SLPluginEnvironment.createLogger("PluginStorage");
+    Logger LOGGER = StarlightCore.createLogger("PluginStorage");
 
     Map<String, Object> STORAGE = new HashMap<>();
 

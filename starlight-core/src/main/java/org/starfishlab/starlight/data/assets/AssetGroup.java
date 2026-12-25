@@ -3,6 +3,7 @@ package org.starfishlab.starlight.data.assets;
 import me.gb2022.commons.file.Files;
 import org.apache.logging.log4j.Logger;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -26,7 +27,7 @@ public final class AssetGroup {
         this.provider = provider;
         this.name = name;
         this.cached = cached;
-        this.logger = SLPluginEnvironment.createLogger(name);
+        this.logger = StarlightCore.createLogger(name);
         this.folder = new File(this.folder());
     }
 

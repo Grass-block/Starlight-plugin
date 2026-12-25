@@ -3,8 +3,8 @@ package org.atcraftmc.starlight.core.platform;
 import me.gb2022.commons.container.ObjectContainer;
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.Starlight;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.config.FilePath;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.*;
@@ -22,7 +22,7 @@ import java.util.jar.JarFile;
 
 @SuppressWarnings({"removal", "CallToPrintStackTrace"})
 public interface PluginUtil {
-    Logger LOGGER = SLPluginEnvironment.createLogger("BukkitPluginManager");
+    Logger LOGGER = StarlightCore.createLogger("BukkitPluginManager");
 
     ModernPluginManager INSTANCE = ModernPluginManager.getInstance();
     ObjectContainer<Starlight> CORE_REF = new ObjectContainer<>();

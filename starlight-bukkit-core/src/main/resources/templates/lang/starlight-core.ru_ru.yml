@@ -9,7 +9,7 @@ language:
     version-log-viewer: '[Ядро] Просмотр Журнала Обновлений'
     player-view-customization: '[Ядро] Настройка Интерфейса Игрока %player_allow_flight%'
   custom-block:
-    give: '{global#success}Успешно получено {#var} *1'
+    give: '{global#success}Успешно получено {#var} *{#var}'
     give-failed: '{global#error}Пользовательский блок с именем {#var} не существует.'
   global-vars:
     sys-info: "{#aqua}Система{#dark_aqua} > {#gray}"

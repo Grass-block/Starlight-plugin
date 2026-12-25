@@ -1,5 +1,6 @@
 package org.atcraftmc.starlight.core.custom;
 
+import me.gb2022.apm.local.PluginMessenger;
 import net.kyori.adventure.text.ComponentLike;
 import org.atcraftmc.qlib.bukkit.ComponentSerializer;
 import org.atcraftmc.qlib.language.LanguageItem;
@@ -11,7 +12,9 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.inventory.ItemStack;
+import org.starfishlab.starlight.api.PluginMessages;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 public abstract class CustomItem {
@@ -32,6 +35,14 @@ public abstract class CustomItem {
     public abstract LanguageItem getDescription(ItemStack stack);
 
     public abstract Material getActualBlock();
+
+    /** Resource-pack model reference; override to bind an existing model at another location. */
+    public String getModelLocation() {
+        var separator = this.id.indexOf(':');
+        var namespace = separator < 0 ? "starlight" : this.id.substring(0, separator);
+        var path = separator < 0 ? this.id : this.id.substring(separator + 1);
+        return namespace + ":" + (this instanceof CustomBlock ? "block/" : "item/") + path;
+    }
 
     public final ItemStack createItem(int amount) {
         var stack = new ItemStack(this.getActualBlock(), amount);
@@ -61,6 +72,7 @@ public abstract class CustomItem {
         }
 
         stack.setItemMeta(m);
+        PluginMessenger.broadcastListed(PluginMessages.CUSTOM_ITEM_RENDER, List.of(this, stack));
     }
 
     public void onItemPick(Player player, ItemStack stack) {

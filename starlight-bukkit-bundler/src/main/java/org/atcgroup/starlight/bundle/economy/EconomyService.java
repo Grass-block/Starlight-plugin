@@ -7,16 +7,16 @@ import me.gb2022.gluon.service.ServiceProvider;
 import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
 import org.apache.logging.log4j.Logger;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.starfishlab.starlight.StarlightCore;
 
 import java.util.List;
 
 @ApplicationService(id = "economy")
 public interface EconomyService extends Economy, BukkitService {
-    Logger LOGGER = SLPluginEnvironment.createLogger("EconomyService");
+    Logger LOGGER = StarlightCore.createLogger("EconomyService");
 
     @ServiceInject
     ServiceHolder<EconomyService> INSTANCE = new ServiceHolder<>();

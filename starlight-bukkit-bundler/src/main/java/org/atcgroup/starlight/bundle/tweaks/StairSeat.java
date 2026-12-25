@@ -76,7 +76,7 @@ public final class StairSeat extends BukkitAbstractModule {
         if (this.handledBlocks.containsKey(block.getLocation())) {
             return;
         }
-        if (block.getWorld().getBlockAt(block.getLocation().add(0, 1, 0)).getType() != Material.AIR) {
+        if (block.getWorld().getBlockAt(block.getLocation().add(0, 1, 0)).getType().isSolid()) {
             return;
         }
         if (!event.getClickedBlock().getType().getKey().getKey().contains("stair")) {

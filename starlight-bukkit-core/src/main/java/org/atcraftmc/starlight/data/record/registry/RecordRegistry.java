@@ -6,7 +6,7 @@ public class RecordRegistry {
 
     public RecordRegistry(String id, RecordField<?>... fields) {
         this.id = id;
-        this.fields = fields;
+        this.fields = fields.clone();
     }
 
     public RecordData record(Object... args) {
@@ -14,7 +14,7 @@ public class RecordRegistry {
             throw new IllegalArgumentException("Number of arguments does not match number of fields");
         }
 
-        return new RecordData(this.id, System.currentTimeMillis(), args);
+        return new RecordData(this.id, System.currentTimeMillis(), this.fields, args);
     }
 
     public static final class A1<T1> extends RecordRegistry {

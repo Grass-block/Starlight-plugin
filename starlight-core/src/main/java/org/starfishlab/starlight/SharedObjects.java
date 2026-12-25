@@ -1,4 +1,4 @@
-package org.atcraftmc.starlight;
+package org.starfishlab.starlight;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
@@ -6,8 +6,6 @@ import com.google.gson.JsonParser;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Random;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public interface SharedObjects {
     DecimalFormat NUMBER_FORMAT = new DecimalFormat("#.###");

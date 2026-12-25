@@ -13,10 +13,10 @@ import org.atcraftmc.qlib.command.BukkitCommand;
 import org.atcraftmc.qlib.command.execute.CommandExecution;
 import org.atcraftmc.qlib.command.execute.CommandSuggestion;
 import org.atcraftmc.qlib.config.ConfigEntry;
-import org.starfishlab.starlight.SLPluginEnvironment;
-import org.atcraftmc.starlight.SharedObjects;
+import org.starfishlab.starlight.SharedObjects;
 import org.atcraftmc.starlight.Starlight;
 import org.atcraftmc.starlight.StarlightBukkitCore;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.data.assets.AssetGroup;
 import org.atcraftmc.starlight.framework.service.BukkitService;
 import org.atcraftmc.starlight.migration.QuarkDataImporter;
@@ -206,7 +206,7 @@ public interface MusicService extends BukkitService {
 
 
     abstract class AbstractService implements MusicService {
-        protected final Logger logger = SLPluginEnvironment.createLogger("MusicService");
+        protected final Logger logger = StarlightCore.createLogger("MusicService");
         protected final AssetGroup folder;
 
         public AbstractService(AssetGroup folder) {

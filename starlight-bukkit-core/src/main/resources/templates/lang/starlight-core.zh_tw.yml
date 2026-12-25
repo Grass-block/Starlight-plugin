@@ -9,7 +9,7 @@ language:
     version-log-viewer: '[核心]更新日誌檢視器'
     player-view-customization: '[核心]玩家介面自訂 %player_allow_flight%'
   custom-block:
-    give: '{global#success}成功獲取 {#var} *1'
+    give: '{global#success}成功獲取 {#var} *{#var}'
     give-failed: '{global#error}不存在名為 {#var} 的自訂方塊。'
   global-vars:
     sys-info: "{#aqua}系統{#dark_aqua} > {#gray}"

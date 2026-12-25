@@ -3,6 +3,7 @@ package me.gb2022.commons.jdbc.db;
 import me.gb2022.commons.jdbc.JDBCUtil;
 import org.apache.logging.log4j.Logger;
 import org.starfishlab.starlight.SLPluginEnvironment;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.util.dependency.GradleDependency;
 
 import javax.sql.DataSource;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public interface JDBCDrivers {
-    Logger LOGGER = SLPluginEnvironment.createLogger("JDBC-Driver");
+    Logger LOGGER = StarlightCore.createLogger("JDBC-Driver");
 
     JDBCDriver H2DB = JDBCDriver.registerDriver(new H2Driver());
     JDBCDriver SQLITE = JDBCDriver.registerDriver(new SQLiteDriver());

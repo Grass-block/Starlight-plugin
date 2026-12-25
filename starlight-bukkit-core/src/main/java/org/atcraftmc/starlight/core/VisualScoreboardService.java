@@ -12,7 +12,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.apache.logging.log4j.Logger;
 import org.atcraftmc.qlib.bukkit.QLib;
-import org.starfishlab.starlight.SLPluginEnvironment;
 import org.atcraftmc.starlight.core.platform.APIProfile;
 import org.atcraftmc.starlight.core.platform.APIProfileTest;
 import org.atcraftmc.starlight.core.platform.BukkitUtil;
@@ -21,6 +20,7 @@ import org.atcraftmc.starlight.core.view.PlayerUIService;
 import org.atcraftmc.starlight.core.view.PlayerViewChannelRenderer;
 import org.atcraftmc.starlight.core.view.ScoreboardTrackingStateCallback;
 import org.atcraftmc.starlight.framework.service.BukkitService;
+import org.starfishlab.starlight.StarlightCore;
 import org.starfishlab.starlight.util.InvalidPlayerHandleException;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
@@ -246,7 +246,7 @@ public interface VisualScoreboardService extends BukkitService {
 
 
             public BukkitVisualScoreboard(UUID uuid) {
-                this.logger = SLPluginEnvironment.createLogger("Scoreboard/" + uuid);
+                this.logger = StarlightCore.createLogger("Scoreboard/" + uuid);
                 this.uuid = uuid;
                 QLib.task().entity(this.handle()).timer("scoreboard-syncer", 0, 2, this::syncScores);
             }
